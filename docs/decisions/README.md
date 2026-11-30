@@ -32,6 +32,7 @@ Architectural decisions for this project, recorded as
 | [0023](0023-continuous-integration-with-build-dependencies.md) | Continuous integration as in ADR-0021, with each platform's build environment set up before the presets run | accepted |
 | [0024](0024-macos-application-bundle.md) | The macOS build is an application bundle, "Jedi Academy.app", for macOS 11 and later, signed ad hoc | accepted |
 | [0025](0025-game-data-asked-for-once.md) | Game data location is run-time configuration; without it, the engine asks once and remembers | accepted |
+| [0026](0026-project-icon.md) | The project has an icon of its own, drawn as an SVG and turned into each platform's form by the build | accepted |
 
 ## How to add a decision
 
