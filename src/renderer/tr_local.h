@@ -6,7 +6,7 @@
 #include "../qcommon/qfiles.h"
 #include "../qcommon/image_files.h"
 #include "tr_public.h"
-#include "mdx_format.h"
+#include "../qcommon/mdx_format.h"
 #include "qgl.h"
 
 #define GL_INDEX_TYPE		GL_UNSIGNED_INT
