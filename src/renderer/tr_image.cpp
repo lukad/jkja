@@ -841,7 +841,7 @@ qboolean RE_RegisterImages_LevelLoadEnd(void)
 		{
 			// image used on this level?
 			//
-			if ( pImage->iLastLevelUsedOn != RE_RegisterMedia_GetLevel() )
+			if ( pImage->iLastLevelUsedOn != Com_RegisterMedia_GetLevel() )
 			{	// nope, so dump it...
 				//VID_Printf( PRINT_DEVELOPER, "Dumping image \"%s\"\n",pImage->imgName);
 				R_Images_DeleteImageContents(pImage);
@@ -890,7 +890,7 @@ static image_t *R_FindImageFile_NoLoad(const char *name, qboolean mipmap, qboole
 //			}
 		}
 
-		pImage->iLastLevelUsedOn = RE_RegisterMedia_GetLevel();
+		pImage->iLastLevelUsedOn = Com_RegisterMedia_GetLevel();
 			  
 		return pImage;
 	}
@@ -940,7 +940,7 @@ image_t *R_CreateImage( const char *name, const byte *pic, int width, int height
 
 	image->texnum = 1024 + giTextureBindNum++;	// ++ is of course staggeringly important...
 
-	image->iLastLevelUsedOn = RE_RegisterMedia_GetLevel();
+	image->iLastLevelUsedOn = Com_RegisterMedia_GetLevel();
 
 	image->mipcount = !!mipmap;
 //	image->allowPicmip = allowPicmip;

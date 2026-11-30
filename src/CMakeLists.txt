@@ -68,6 +68,7 @@ add_executable(jasp
   qcommon/files_common.cpp
   qcommon/files_pc.cpp
   qcommon/md4.cpp
+  qcommon/media_levels.cpp
   qcommon/msg.cpp
   qcommon/net_chan.cpp
   qcommon/stringed_ingame.cpp

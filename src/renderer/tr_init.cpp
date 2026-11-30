@@ -1519,6 +1519,8 @@ refexport_t *GetRefAPI ( int apiVersion ) {
 
 	re.RegisterMedia_LevelLoadBegin = RE_RegisterMedia_LevelLoadBegin;
 	re.RegisterMedia_LevelLoadEnd   = RE_RegisterMedia_LevelLoadEnd;
+	re.RegisterImages_LevelLoadEnd = RE_RegisterImages_LevelLoadEnd;
+	re.RegisterModels_LevelLoadEnd = RE_RegisterModels_LevelLoadEnd;
 
 	re.BeginFrame = RE_BeginFrame;
 	re.EndFrame = RE_EndFrame;

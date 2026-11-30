@@ -1206,7 +1206,7 @@ CL_FirstSnapshot
 */
 void CL_FirstSnapshot( void ) {
 
-	re.RegisterMedia_LevelLoadEnd();
+	Com_RegisterMedia_LevelLoadEnd();
 
 	cls.state = CA_ACTIVE;
 

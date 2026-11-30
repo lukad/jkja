@@ -212,7 +212,7 @@ void *RE_RegisterModels_Malloc(int iSize, void *pvDiskBufferIfJustLoaded, const 
 		*pqbAlreadyFound = qtrue;	// tell caller not to re-Endian or re-Shader this binary		
 	}
 
-	ModelBin.iLastLevelUsedOn = RE_RegisterMedia_GetLevel();
+	ModelBin.iLastLevelUsedOn = Com_RegisterMedia_GetLevel();
 
 	return ModelBin.pModelDiskImage;
 }
@@ -255,11 +255,11 @@ qboolean RE_RegisterModels_LevelLoadEnd(qboolean bDeleteEverythingNotUsedThisLev
 
 			if (bDeleteEverythingNotUsedThisLevel)
 			{
-				bDeleteThis = (CachedModel.iLastLevelUsedOn != RE_RegisterMedia_GetLevel());
+				bDeleteThis = (CachedModel.iLastLevelUsedOn != Com_RegisterMedia_GetLevel());
 			}
 			else
 			{
-				bDeleteThis = (CachedModel.iLastLevelUsedOn < RE_RegisterMedia_GetLevel());
+				bDeleteThis = (CachedModel.iLastLevelUsedOn < Com_RegisterMedia_GetLevel());
 			}
 
 			// if it wasn't used on this level, dump it...
@@ -336,16 +336,11 @@ static void RE_RegisterModels_DeleteAll(void)
 }
 
 
-static int giRegisterMedia_CurrentLevel=0;
-static qboolean gbAllowScreenDissolve = qtrue;
-//
-// param "bAllowScreenDissolve" is just a convenient way of getting hold of a bool which can be checked by the code that
-//	issues the InitDissolve command later in RE_RegisterMedia_LevelLoadEnd()
-//
-void RE_RegisterMedia_LevelLoadBegin(const char *psMapName, ForceReload_e eForceReload, qboolean bAllowScreenDissolve)
+// The renderer's part of the start and the end of a level load. The level count and the
+// order of the purge across sounds, images and models are the engine's
+// (src/qcommon/media_levels.cpp, docs/decisions/0027-renderer-boundary.md).
+void RE_RegisterMedia_LevelLoadBegin(ForceReload_e eForceReload)
 {
-	gbAllowScreenDissolve = bAllowScreenDissolve;
-
 	tr.numBSPModels = 0;
 
 	// for development purposes we may want to ditch certain media just before loading a map...
@@ -354,7 +349,6 @@ void RE_RegisterMedia_LevelLoadBegin(const char *psMapName, ForceReload_e eForce
 	{
 		case eForceReload_BSP:
 
-			CM_DeleteCachedMap(qtrue);
 			R_Images_DeleteLightMaps();
 			break;
 
@@ -367,7 +361,6 @@ void RE_RegisterMedia_LevelLoadBegin(const char *psMapName, ForceReload_e eForce
 
 			// BSP...
 			//
-			CM_DeleteCachedMap(qtrue);
 			R_Images_DeleteLightMaps();
 			//
 			// models...
@@ -375,44 +368,12 @@ void RE_RegisterMedia_LevelLoadBegin(const char *psMapName, ForceReload_e eForce
 			RE_RegisterModels_DeleteAll();
 			break;
 	}
-
-	// at some stage I'll probably want to put some special logic here, like not incrementing the level number
-	//	when going into a map like "brig" or something, so returning to the previous level doesn't require an 
-	//	asset reload etc, but for now...
-	//
-	// only bump level number if we're not on the same level. 
-	//	Note that this will hide uncached models, which is perhaps a bad thing?...
-	//
-	static char sPrevMapName[MAX_QPATH]={0};
-	if (Q_stricmp( psMapName,sPrevMapName ))
-	{
-		Q_strncpyz( sPrevMapName, psMapName, sizeof(sPrevMapName) );
-		giRegisterMedia_CurrentLevel++;
-	}
 }
-
-int RE_RegisterMedia_GetLevel(void)
-{
-	return giRegisterMedia_CurrentLevel;
-}
-
-extern qboolean SND_RegisterAudio_LevelLoadEnd(qboolean bDeleteEverythingNotUsedThisLevel);
 
 void RE_RegisterMedia_LevelLoadEnd(void)
 {
 	RE_RegisterModels_LevelLoadEnd(qfalse);
 	RE_RegisterImages_LevelLoadEnd();
-	SND_RegisterAudio_LevelLoadEnd(qfalse);
-
-	if (gbAllowScreenDissolve)
-	{
-		RE_InitDissolve(qfalse);
-	}
-
-	S_RestartMusic();
-	
-	extern qboolean gbAlreadyDoingLoad;
-					gbAlreadyDoingLoad = qfalse;
 }
 
 

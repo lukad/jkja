@@ -632,6 +632,14 @@ CLIENT / SERVER SYSTEMS
 */
 
 //
+// the level count of the media caches, and their purge around a level load
+// (media_levels.cpp)
+//
+void Com_RegisterMedia_LevelLoadBegin(const char *psMapName, ForceReload_e eForceReload, qboolean bAllowScreenDissolve);
+int Com_RegisterMedia_GetLevel(void);
+void Com_RegisterMedia_LevelLoadEnd(void);
+
+//
 // client interface
 //
 void CL_InitKeyCommands( void );
