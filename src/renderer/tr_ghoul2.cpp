@@ -11,7 +11,7 @@
 	#include "tr_local.h"
 #endif
 
-#include "matcomp.h"
+#include "../ghoul2/matcomp.h"
 #if !defined(_QCOMMON_H_)
 	#include "../qcommon/qcommon.h"
 #endif

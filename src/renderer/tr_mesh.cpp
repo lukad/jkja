@@ -8,7 +8,7 @@
 
 
 #include "tr_local.h"
-#include "matcomp.h"
+#include "../ghoul2/matcomp.h"
 
 
 

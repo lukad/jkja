@@ -33,6 +33,7 @@ add_executable(jasp
   ghoul2/G2_misc.cpp
   ghoul2/G2_savetables.cpp
   ghoul2/G2_surfaces.cpp
+  ghoul2/matcomp.c
   mp3code/cdct.c
   mp3code/csbt.c
   mp3code/csbtb.c
@@ -79,7 +80,6 @@ add_executable(jasp
   qcommon/stb_images.cpp
   qcommon/unzip.cpp
   qcommon/z_memman_pc.cpp
-  renderer/matcomp.c
   renderer/qgl.cpp
   renderer/tr_WorldEffects.cpp
   renderer/tr_arioche.cpp
