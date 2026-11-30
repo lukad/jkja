@@ -1911,6 +1911,13 @@ Ghoul2 Insert Start
 // tr_ghoul2.cpp
 extern qboolean R_LoadMDXM (model_t *mod, void *buffer, const char *name, qboolean &bAlreadyCached );
 extern qboolean R_LoadMDXA (model_t *mod, void *buffer, const char *name, qboolean &bAlreadyCached );
+void		R_RegisterGhoul2Shaders( const model_t *mod, const char *mod_name, qboolean bFromCache );
+
+// tr_model.cpp
+qboolean	R_LoadMD3( qhandle_t hModel, int lod, void *buffer, const char *mod_name, qboolean *pbAlreadyCached );
+void		R_FillMD3Lod( qhandle_t hModel, int lod );
+int			R_LoadBSPInstance( const char *name );
+
 bool LoadTGAPalletteImage ( const char *name, byte **pic, int *width, int *height);
 /*
 Ghoul2 Insert End

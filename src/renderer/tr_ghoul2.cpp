@@ -1406,7 +1406,7 @@ Bone  52:   "face_always_":
 // the file's order, and the cache remembers the surfaces that got one; a model found in the
 // cache looks up those again, as the cache's replay of shader requests did
 // (docs/decisions/0027-renderer-boundary.md).
-static void R_RegisterGhoul2Shaders( const model_t *mod, const char *mod_name, qboolean bFromCache )
+void R_RegisterGhoul2Shaders( const model_t *mod, const char *mod_name, qboolean bFromCache )
 {
 	const mdxmHeader_t		*mdxm = mod->mdxm;
 	int						*shaders = (int *)Hunk_Alloc( mdxm->numSurfaces * sizeof( int ), qtrue );
@@ -1537,8 +1537,8 @@ qboolean R_LoadMDXM( model_t *mod, void *buffer, const char *mod_name, qboolean 
 	}
 	else
 	{
-		assert (tr.models[mdxm->animIndex]->mdxa->numBones == mdxm->numBones);
-		if (tr.models[mdxm->animIndex]->mdxa->numBones != mdxm->numBones)
+		assert (R_GetModelByHandle(mdxm->animIndex)->mdxa->numBones == mdxm->numBones);
+		if (R_GetModelByHandle(mdxm->animIndex)->mdxa->numBones != mdxm->numBones)
 		{
 			if ( isAnOldModelFile )
 			{
@@ -1547,9 +1547,9 @@ qboolean R_LoadMDXM( model_t *mod, void *buffer, const char *mod_name, qboolean 
 			else
 			{
 #ifdef _DEBUG
-				Com_Error( ERR_DROP,       "R_LoadMDXM: %s has different bones than anim (%i != %i)\n", mod_name, mdxm->numBones, tr.models[mdxm->animIndex]->mdxa->numBones);
+				Com_Error( ERR_DROP,       "R_LoadMDXM: %s has different bones than anim (%i != %i)\n", mod_name, mdxm->numBones, R_GetModelByHandle(mdxm->animIndex)->mdxa->numBones);
 #else
-				VID_Printf( PRINT_WARNING, "R_LoadMDXM: %s has different bones than anim (%i != %i)\n", mod_name, mdxm->numBones, tr.models[mdxm->animIndex]->mdxa->numBones);
+				VID_Printf( PRINT_WARNING, "R_LoadMDXM: %s has different bones than anim (%i != %i)\n", mod_name, mdxm->numBones, R_GetModelByHandle(mdxm->animIndex)->mdxa->numBones);
 #endif
 			}
 			if ( !isAnOldModelFile )
@@ -1563,7 +1563,6 @@ qboolean R_LoadMDXM( model_t *mod, void *buffer, const char *mod_name, qboolean 
 
 	if (bAlreadyFound)
 	{
-		R_RegisterGhoul2Shaders( mod, mod_name, qtrue );
 		return qtrue;	// All done. Stop, go no further, do not LittleLong(), do not pass Go...
 	}
 
@@ -1626,9 +1625,6 @@ qboolean R_LoadMDXM( model_t *mod, void *buffer, const char *mod_name, qboolean 
 					mod_name, SHADER_MAX_INDEXES / 3, surf->numTriangles );
 			}
 		
-			// change to surface identifier
-			surf->ident = SF_MDX;
-
 			// register the shaders
 
 			if (isAnOldModelFile)
@@ -1654,7 +1650,6 @@ qboolean R_LoadMDXM( model_t *mod, void *buffer, const char *mod_name, qboolean 
 		lod = (mdxmLOD_t *)( (byte *)lod + lod->ofsEnd );
 	}
 
-	R_RegisterGhoul2Shaders( mod, mod_name, qfalse );
 	return qtrue;
 }
 

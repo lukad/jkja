@@ -12,7 +12,6 @@
 
 void RE_LoadWorldMap_Actual( const char *name, world_t &worldData, int index ); //should only be called for sub-bsp instances
 
-static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, const char *name, qboolean &bAlreadyCached );
 
 /*
 Ghoul2 Insert Start
@@ -564,11 +563,8 @@ Ghoul2 Insert End
 	{
 		char		temp[MAX_QPATH];
 
-		tr.numBSPModels++;
-#ifndef DEDICATED
-		RE_LoadWorldMap_Actual(va("maps/%s.bsp", name + 1), tr.bspModels[tr.numBSPModels - 1], tr.numBSPModels);	//this calls R_LoadSubmodels which will put them into the Hash
-#endif
-		Com_sprintf(temp, MAX_QPATH, "*%d-0", tr.numBSPModels);
+		const int	iInstance = R_LoadBSPInstance( name );
+		Com_sprintf(temp, MAX_QPATH, "*%d-0", iInstance);
 		hash = generateHashValue(temp, FILE_HASH_SIZE);
 		for (mh=mhHashTable[hash]; mh; mh=mh->next) 
 		{
@@ -653,13 +649,19 @@ Ghoul2 Insert End
 				break;
 		
 			case MDXM_IDENT:
-				
+				{
+				const qboolean bFromCache = bAlreadyCached;
 				loaded = R_LoadMDXM( mod, buf, filename, bAlreadyCached );
+				if (loaded)
+				{
+					R_RegisterGhoul2Shaders( mod, filename, bFromCache );
+				}
+				}
 				break;
 
 			case MD3_IDENT:
 
-				loaded = R_LoadMD3( mod, lod, buf, filename, bAlreadyCached );
+				loaded = R_LoadMD3( mod->index, lod, buf, filename, &bAlreadyCached );
 				break;
 
 			default:
@@ -696,7 +698,7 @@ Ghoul2 Insert End
 		// loaded, in case the user changes r_lodbias on the fly
 		for ( lod-- ; lod >= 0 ; lod-- ) {
 			mod->numLods++;
-			R_ModelData(mod)->md3[lod] = R_ModelData(mod)->md3[lod+1];
+			R_FillMD3Lod( mod->index, lod );
 		}
 /*
 Ghoul2 Insert Start
@@ -745,7 +747,8 @@ if (strlen(name) < 4 || Q_stricmp(&name[strlen(name)-4],".gla")){
 R_LoadMD3
 =================
 */
-static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, const char *mod_name, qboolean &bAlreadyCached ) {
+qboolean R_LoadMD3( qhandle_t hModel, int lod, void *buffer, const char *mod_name, qboolean *pbAlreadyCached ) {
+	model_t				*mod = R_GetModelByHandle( hModel );
 	int					i, j;
 	md3Header_t			*pinmodel;
 	md3Surface_t		*surf;
@@ -762,7 +765,7 @@ static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, const char *mod_
 	version = pinmodel->version;
 	size	= pinmodel->ofsEnd;
 
-	if (!bAlreadyCached)
+	if (!*pbAlreadyCached)
 	{
 		version = LittleLong(version);
 		size	= LittleLong(size);
@@ -780,7 +783,7 @@ static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, const char *mod_
 	qboolean bAlreadyFound = qfalse;
 	R_ModelData(mod)->md3[lod] = (md3Header_t *) RE_RegisterModels_Malloc(size, buffer, mod_name, &bAlreadyFound, TAG_MODEL_MD3);
 
-	assert(bAlreadyCached == bAlreadyFound);
+	assert(*pbAlreadyCached == bAlreadyFound);
 
 	if (!bAlreadyFound)
 	{	
@@ -790,7 +793,7 @@ static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, const char *mod_
 		//
 		// Aaaargh. Kill me now...
 		//
-		bAlreadyCached = qtrue;
+		*pbAlreadyCached = qtrue;
 		assert( R_ModelData(mod)->md3[lod] == buffer );
 
 		LL(R_ModelData(mod)->md3[lod]->ident);
@@ -874,6 +877,25 @@ static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, const char *mod_
 	return qtrue;
 }
 
+
+
+// Fills an LOD of an MD3 model that was not loaded with the next one, in case the user
+// changes r_lodbias on the fly.
+void R_FillMD3Lod( qhandle_t hModel, int lod ) {
+	trModel_t	*data = R_ModelData( R_GetModelByHandle( hModel ) );
+
+	data->md3[lod] = data->md3[lod+1];
+}
+
+// Loads the BSP file of a "#name" model as the next instance, whose brush models go into
+// the model table as "*<instance>-<number>". Returns the instance.
+int R_LoadBSPInstance( const char *name ) {
+	tr.numBSPModels++;
+#ifndef DEDICATED
+	RE_LoadWorldMap_Actual(va("maps/%s.bsp", name + 1), tr.bspModels[tr.numBSPModels - 1], tr.numBSPModels);	//this calls R_LoadSubmodels which will put them into the Hash
+#endif
+	return tr.numBSPModels;
+}
 
 //=============================================================================
 
