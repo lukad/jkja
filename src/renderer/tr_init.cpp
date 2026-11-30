@@ -523,6 +523,21 @@ void R_TakeScreenshot( int x, int y, int width, int height, char *fileName ) {
 	Z_Free( buffer );
 }
 
+// The file the next frame is written to by R_CaptureFrame, empty when there is none
+// (docs/decisions/0028-screenshot-harness.md).
+static char r_captureFileName[MAX_QPATH];
+
+static void RE_CaptureNextFrame( const char *path ) {
+	Q_strncpyz( r_captureFileName, path, sizeof( r_captureFileName ) );
+}
+
+void R_CaptureFrame( void ) {
+	if ( r_captureFileName[0] ) {
+		R_TakeScreenshot( 0, 0, glConfig.vidWidth, glConfig.vidHeight, r_captureFileName );
+		r_captureFileName[0] = 0;
+	}
+}
+
 /* 
 ================== 
 R_ScreenshotFilename
@@ -1580,6 +1595,7 @@ refexport_t *GetRefAPI ( int apiVersion ) {
 	re.CreateAutomapImage = R_CreateAutomapImage;
 	re.GetModelBounds = RE_GetModelBounds;
 	re.ClearStuffToStopGhoul2CrashingThings = R_ClearStuffToStopGhoul2CrashingThings;
+	re.CaptureNextFrame = RE_CaptureNextFrame;
 
 	re.GetWindVector = R_GetWindVector;
 	re.GetWindGusting = R_GetWindGusting;

@@ -4,7 +4,7 @@
 #include "tr_types.h"
 
 
-#define	REF_API_VERSION		12
+#define	REF_API_VERSION		13
 
 //
 // these are the functions exported by the refresh module
@@ -134,6 +134,10 @@ typedef struct {
 	// everything that pointed into it. Called by Hunk_Clear, before a level loads and at
 	// shutdown.
 	void	(*ClearStuffToStopGhoul2CrashingThings)( void );
+
+	// Writes the next frame, as it is shown, to a TGA file of that name under the home path;
+	// for the screenshot harness (docs/decisions/0028-screenshot-harness.md).
+	void	(*CaptureNextFrame)( const char *path );
 
 	// The weather the game asks about, through its imports WE_*. A renderer without
 	// weather answers as if there were none.

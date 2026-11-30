@@ -1422,6 +1422,10 @@ void		RB_GammaShutdown( void );
 void		RB_GammaPass( void );
 void		RB_ReadFrame( GLenum format, byte *pixels );
 
+// tr_init.cpp: writes the frame to the file re.CaptureNextFrame named, once the frame is
+// finished and before it is shown
+void		R_CaptureFrame( void );
+
 
 
 

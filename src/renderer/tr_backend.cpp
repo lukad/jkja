@@ -1532,6 +1532,7 @@ const void	*RB_SwapBuffers( const void *data ) {
 	}
 
 	RB_GammaPass();
+	R_CaptureFrame();
 
     if ( !glState.finishCalled ) {
         qglFinish();
