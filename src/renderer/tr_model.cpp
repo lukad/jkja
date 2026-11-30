@@ -43,13 +43,10 @@ Ghoul2 Insert End
 // This stuff looks a bit messy, but it's kept here as black box, and nothing appears in any .H files for other 
 //	modules to worry about. I may make another module for this sometime.
 //
-typedef pair<int,int> StringOffsetAndShaderIndexDest_t;
-typedef vector <StringOffsetAndShaderIndexDest_t> ShaderRegisterData_t;
 struct CachedEndianedModelBinary_s
 {
 	void	*pModelDiskImage;
 	int		iAllocSize;		// may be useful for mem-query, but I don't actually need it
-	ShaderRegisterData_t ShaderRegisterData;
 	vector<int> Ghoul2ShaderSurfaces;	// surfaces of a Ghoul2 mesh whose shaders are looked up again on a cache hit
 
 	int		iLastLevelUsedOn;
@@ -59,34 +56,11 @@ struct CachedEndianedModelBinary_s
 		pModelDiskImage = 0;
 		iLastLevelUsedOn    = -1;
 		iAllocSize = 0;
-		ShaderRegisterData.clear();
 	}
 };
 typedef struct CachedEndianedModelBinary_s CachedEndianedModelBinary_t;
 typedef map <sstring_t,CachedEndianedModelBinary_t>	CachedModels_t;
 													CachedModels_t *CachedModels = NULL;	// the important cache item.
-
-void RE_RegisterModels_StoreShaderRequest(const char *psModelFileName, const char *psShaderName, const int *piShaderIndexPoke)
-{
-	char sModelName[MAX_QPATH];
-
-	Q_strncpyz(sModelName,psModelFileName,sizeof(sModelName));
-	Q_strlwr  (sModelName);
-
-	CachedEndianedModelBinary_t &ModelBin = (*CachedModels)[sModelName];
-
-	if (ModelBin.pModelDiskImage == NULL)
-	{	
-		assert(0);	// should never happen, means that we're being called on a model that wasn't loaded
-	}
-	else
-	{
-		const int iNameOffset =		  psShaderName		- (char *)ModelBin.pModelDiskImage;
-		const int iPokeOffset = (char*) piShaderIndexPoke	- (char *)ModelBin.pModelDiskImage;
-
-		ModelBin.ShaderRegisterData.push_back( StringOffsetAndShaderIndexDest_t( iNameOffset,iPokeOffset) );
-	}
-}
 
 // The shaders of a Ghoul2 mesh's surfaces are kept by the renderer under the model's
 // handle, not in the file's data; the cache remembers which surfaces had one, in the order
@@ -221,26 +195,9 @@ void *RE_RegisterModels_Malloc(int iSize, void *pvDiskBufferIfJustLoaded, const 
 	}
 	else
 	{
-		// if we already had this model entry, then re-register all the shaders it wanted...
+		// the shaders this model wanted are looked up again by its loader, not by the cache
+		// (docs/decisions/0027-renderer-boundary.md)
 		//
-		const int iEntries = ModelBin.ShaderRegisterData.size();
-		for (int i=0; i<iEntries; i++)
-		{
-			int iShaderNameOffset	= ModelBin.ShaderRegisterData[i].first;
-			int iShaderPokeOffset	= ModelBin.ShaderRegisterData[i].second;
-
-			const char *const psShaderName	 =		   &((char*)ModelBin.pModelDiskImage)[iShaderNameOffset];
-				  int  *const piShaderPokePtr= (int *) &((char*)ModelBin.pModelDiskImage)[iShaderPokeOffset];
-
-			shader_t *sh = R_FindShader( psShaderName, lightmapsNone, stylesDefault, qtrue );
-	            
-			if ( sh->defaultShader ) 
-			{
-				*piShaderPokePtr = 0;
-			} else {
-				*piShaderPokePtr = sh->index;
-			}
-		}
 		*pqbAlreadyFound = qtrue;	// tell caller not to re-Endian or re-Shader this binary		
 	}
 
@@ -746,6 +703,26 @@ if (strlen(name) < 4 || Q_stricmp(&name[strlen(name)-4],".gla")){
 	return q;
 }
 
+// Looks up the shaders of an MD3 model that came from the model cache again, in the order
+// of its first load. The cache keeps the file's data, not the renderer's shaders
+// (docs/decisions/0027-renderer-boundary.md).
+static void R_ReRegisterMD3Shaders( md3Header_t *md3 ) {
+	md3Surface_t *surf = (md3Surface_t *) ( (byte *)md3 + md3->ofsSurfaces );
+	for ( int i = 0 ; i < md3->numSurfaces ; i++ ) {
+		md3Shader_t *shader = (md3Shader_t *) ( (byte *)surf + surf->ofsShaders );
+		for ( int j = 0 ; j < surf->numShaders ; j++, shader++ ) {
+			shader_t *sh = R_FindShader( shader->name, lightmapsNone, stylesDefault, qtrue );
+			if ( sh->defaultShader ) {
+				shader->shaderIndex = 0;
+			} else {
+				shader->shaderIndex = sh->index;
+			}
+		}
+		surf = (md3Surface_t *)( (byte *)surf + surf->ofsEnd );
+	}
+}
+
+
 
 /*
 =================
@@ -819,6 +796,7 @@ qboolean R_LoadMD3( qhandle_t hModel, int lod, void *buffer, const char *mod_nam
 
 	if (bAlreadyFound)
 	{
+		R_ReRegisterMD3Shaders( R_ModelData(mod)->md3[lod] );
 		return qtrue;	// All done. Stop, go no further, do not pass Go...
 	}
 
@@ -870,7 +848,6 @@ qboolean R_LoadMD3( qhandle_t hModel, int lod, void *buffer, const char *mod_nam
 			} else {
 				shader->shaderIndex = sh->index;
 			}
-			RE_RegisterModels_StoreShaderRequest(mod_name, &shader->name[0], &shader->shaderIndex);
         }
 
 
