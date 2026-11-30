@@ -1488,6 +1488,7 @@ R_DeleteTextures
 void R_DeleteTextures( void ) {
 
 	R_Images_Clear();	
+	R_ForgetDissolve();
 	GL_ResetBinds();
 }
 

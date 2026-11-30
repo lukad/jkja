@@ -492,6 +492,14 @@ static void RE_KillDissolve(void)
 								Dissolve.pImage = NULL;
 	}
 }
+// Ends a dissolve whose images have been deleted with all others, at vid_restart and at
+// exit. RE_KillDissolve would delete its old screen image a second time, through a pointer
+// to freed memory.
+void R_ForgetDissolve(void)
+{
+	Dissolve.iStartTime = 0;
+	Dissolve.pImage = NULL;
+}
 // Draw the dissolve pic to the screen, over the top of what's already been rendered.
 //
 // return = qtrue while still processing, for those interested...
