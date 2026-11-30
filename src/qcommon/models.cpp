@@ -183,7 +183,7 @@ static int GetModelDataAllocSize(void)
 			Z_MemSize( TAG_MODEL_GLM) +
 			Z_MemSize( TAG_MODEL_GLA);
 }
-extern cvar_t *r_modelpoolmegs;
+cvar_t *r_modelpoolmegs;
 //
 // return qtrue if at least one cached model was freed (which tells z_malloc()-fail recovery code to try again)
 //
@@ -296,6 +296,13 @@ void RE_RegisterModels_Init(void)
 {
 	static CachedModels_t singleton;	// sorry vv, your dynamic allocation was a (false) memory leak
 	CachedModels = &singleton;
+
+	r_modelpoolmegs = Cvar_Get("r_modelpoolmegs", "20", CVAR_ARCHIVE);
+	if (Sys_LowPhysicalMemory() )
+	{
+		Cvar_Set("r_modelpoolmegs", "0");
+	}
+	Cmd_AddCommand( "modelcacheinfo", RE_RegisterModels_Info_f);
 }
 
 typedef map<sstring_t,char * /*, CStringComparator*/ >	AnimationCFGs_t;

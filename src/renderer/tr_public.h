@@ -40,7 +40,6 @@ typedef struct {
 	void	(*RegisterMedia_LevelLoadBegin)(ForceReload_e eForceReload);
 	void	(*RegisterMedia_LevelLoadEnd)(void);
 	qboolean (*RegisterImages_LevelLoadEnd)(void);
-	qboolean (*RegisterModels_LevelLoadEnd)(qboolean bDeleteEverythingNotUsedThisLevel);
 
 	// the vis data is a large enough block of data that we go to the trouble
 	// of sharing it with the clipmodel subsystem

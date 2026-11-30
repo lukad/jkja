@@ -60,7 +60,7 @@ void RE_RegisterMedia_LevelLoadBegin(ForceReload_e eForceReload)
 
 		case eForceReload_MODELS:
 
-			RE_RegisterModels_DeleteAll();
+			// the engine empties the model cache
 			break;
 
 		case eForceReload_ALL:
@@ -68,17 +68,12 @@ void RE_RegisterMedia_LevelLoadBegin(ForceReload_e eForceReload)
 			// BSP...
 			//
 			R_Images_DeleteLightMaps();
-			//
-			// models...
-			//
-			RE_RegisterModels_DeleteAll();
 			break;
 	}
 }
 
 void RE_RegisterMedia_LevelLoadEnd(void)
 {
-	RE_RegisterModels_LevelLoadEnd(qfalse);
 	RE_RegisterImages_LevelLoadEnd();
 }
 
@@ -642,8 +637,6 @@ R_ModelInit
 */
 void R_ModelInit( void ) 
 {
-	RE_RegisterModels_Init();
-
 	model_t		*mod;
 
 	// leave a space for NULL model

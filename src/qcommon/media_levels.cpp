@@ -6,6 +6,8 @@
 
 #include "../server/exe_headers.h"
 
+#include "models.h"
+
 extern qboolean SND_RegisterAudio_LevelLoadEnd(qboolean bDeleteEverythingNotUsedThisLevel);
 extern qboolean gbAlreadyDoingLoad;
 
@@ -26,6 +28,10 @@ void Com_RegisterMedia_LevelLoadBegin(const char *psMapName, ForceReload_e eForc
 		CM_DeleteCachedMap(qtrue);
 	}
 	re.RegisterMedia_LevelLoadBegin(eForceReload);
+	if (eForceReload == eForceReload_MODELS || eForceReload == eForceReload_ALL)
+	{
+		RE_RegisterModels_DeleteAll();
+	}
 
 	// at some stage I'll probably want to put some special logic here, like not incrementing the level number
 	//	when going into a map like "brig" or something, so returning to the previous level doesn't require an
@@ -49,6 +55,7 @@ int Com_RegisterMedia_GetLevel(void)
 
 void Com_RegisterMedia_LevelLoadEnd(void)
 {
+	RE_RegisterModels_LevelLoadEnd(qfalse);
 	re.RegisterMedia_LevelLoadEnd();
 	SND_RegisterAudio_LevelLoadEnd(qfalse);
 

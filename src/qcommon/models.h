@@ -46,4 +46,12 @@ Ghoul2 Insert End
 model_t		*R_GetModelByHandle( qhandle_t hModel );
 qhandle_t	RE_RegisterModel( const char *name );
 
+// The model file cache (models.cpp). The engine sets it up and empties it.
+void		RE_RegisterModels_Init(void);
+void		RE_RegisterModels_DeleteAll(void);
+// Frees cached models that the current level does not use, or, without the argument,
+// those of earlier levels while the cache is over r_modelpoolmegs. Returns qtrue if
+// anything was freed.
+qboolean	RE_RegisterModels_LevelLoadEnd(qboolean bDeleteEverythingNotUsedThisLevel = qfalse );
+
 #endif

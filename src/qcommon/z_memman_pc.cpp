@@ -4,6 +4,7 @@
 #include "qcommon.h"
 #include "sstring.h"
 #include "../renderer/tr_public.h"
+#include "models.h"
 
 #include <unordered_set>
 
@@ -290,7 +291,7 @@ void *Z_Malloc(int iSize, memtag_t eTag, qboolean bZeroit, int unusedAlign)
 
 			// ditch the model-binaries cache...  (must be getting desperate here!)
 			//
-			if (re.RegisterModels_LevelLoadEnd && re.RegisterModels_LevelLoadEnd(qtrue))
+			if (RE_RegisterModels_LevelLoadEnd(qtrue))
 			{
 				gbMemFreeupOccured = qtrue;
 				continue;

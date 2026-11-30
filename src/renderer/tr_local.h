@@ -1311,14 +1311,11 @@ void		RE_RegisterMedia_LevelLoadBegin(ForceReload_e eForceReload);
 void		RE_RegisterMedia_LevelLoadEnd(void);
 //
 //void		RE_RegisterModels_LevelLoadBegin(const char *psMapName);
-qboolean	RE_RegisterModels_LevelLoadEnd(qboolean bDeleteEverythingNotUsedThisLevel = qfalse );
 void*		RE_RegisterModels_Malloc(int iSize, void *pvDiskBufferIfJustLoaded, const char *psModelFileName, qboolean *pqbAlreadyFound, memtag_t eTag);
 void		RE_RegisterModels_StoreGhoul2ShaderSurface(const char *psModelFileName, int iSurface);
 int			RE_RegisterModels_GetGhoul2ShaderSurfaces(const char *psModelFileName, const int **ppiSurfaces);
 void		RE_RegisterModels_Info_f(void);
 qboolean	RE_RegisterModels_GetDiskFile(const char *psModelFileName, void **ppvBuffer, qboolean *pqbAlreadyCached);
-void		RE_RegisterModels_Init(void);
-void		RE_RegisterModels_DeleteAll(void);
 //void		RE_RegisterImages_LevelLoadBegin(const char *psMapName);
 qboolean	RE_RegisterImages_LevelLoadEnd(void);
 void		RE_RegisterImages_Info_f(void);

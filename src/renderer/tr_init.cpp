@@ -147,7 +147,6 @@ cvar_t	*r_debugLight;
 cvar_t	*r_debugSort;
 cvar_t	*r_debugStyle;
 
-cvar_t	*r_modelpoolmegs;
 
 
 /*
@@ -1163,12 +1162,6 @@ Ghoul2 Insert Start
 /*
 Ghoul2 Insert End
 */
-extern qboolean Sys_LowPhysicalMemory();
-	r_modelpoolmegs = Cvar_Get("r_modelpoolmegs", "20", CVAR_ARCHIVE);
-	if (Sys_LowPhysicalMemory() )
-	{
-		Cvar_Set("r_modelpoolmegs", "0");
-	}
 
 	// make sure all the commands added here are also
 	// removed in R_Shutdown
@@ -1182,7 +1175,6 @@ extern qboolean Sys_LowPhysicalMemory();
 	Cmd_AddCommand( "gfxinfo", GfxInfo_f );
 	Cmd_AddCommand( "r_fogDistance", R_FogDistance_f);
 	Cmd_AddCommand( "r_fogColor", R_FogColor_f);
-	Cmd_AddCommand( "modelcacheinfo", RE_RegisterModels_Info_f);
 	Cmd_AddCommand( "imagecacheinfo", RE_RegisterImages_Info_f);
 extern void R_WorldEffect_f(void);	//TR_WORLDEFFECTS.CPP
 	Cmd_AddCommand( "r_we", R_WorldEffect_f );
@@ -1309,7 +1301,6 @@ void RE_Shutdown( qboolean destroyWindow ) {
 	Cmd_RemoveCommand ("gfxinfo");
 	Cmd_RemoveCommand ("r_fogDistance");
 	Cmd_RemoveCommand ("r_fogColor");
-	Cmd_RemoveCommand ("modelcacheinfo");
 	Cmd_RemoveCommand ("imagecacheinfo");
 	Cmd_RemoveCommand ("r_we");
 	Cmd_RemoveCommand ("r_reloadfonts");
@@ -1497,7 +1488,6 @@ refexport_t *GetRefAPI ( int apiVersion ) {
 	re.RegisterMedia_LevelLoadBegin = RE_RegisterMedia_LevelLoadBegin;
 	re.RegisterMedia_LevelLoadEnd   = RE_RegisterMedia_LevelLoadEnd;
 	re.RegisterImages_LevelLoadEnd = RE_RegisterImages_LevelLoadEnd;
-	re.RegisterModels_LevelLoadEnd = RE_RegisterModels_LevelLoadEnd;
 
 	re.BeginFrame = RE_BeginFrame;
 	re.EndFrame = RE_EndFrame;

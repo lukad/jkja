@@ -6,6 +6,7 @@
 #include "stv_version.h"
 #include "../renderer/tr_public.h"
 #include "../ghoul2/G2.h"
+#include "models.h"
 
 extern refexport_t re;	// cl_main.cpp
 
@@ -1053,6 +1054,7 @@ void Com_Init( char *commandLine ) {
 		Netchan_Init( Com_Milliseconds() & 0xffff );	// pick a port value that should be nice and random
 //	VM_Init();
 		G2_RegisterCvars();
+		RE_RegisterModels_Init();
 		SV_Init();
 		
 		CL_Init();
