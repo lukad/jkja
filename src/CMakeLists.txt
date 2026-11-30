@@ -74,6 +74,7 @@ add_executable(jasp
   qcommon/stringed_ingame.cpp
   qcommon/stringed_interface.cpp
   qcommon/sg_fields.cpp
+  qcommon/stb_images.cpp
   qcommon/unzip.cpp
   qcommon/z_memman_pc.cpp
   renderer/matcomp.c
@@ -103,7 +104,6 @@ add_executable(jasp
   renderer/tr_shader.cpp
   renderer/tr_shadows.cpp
   renderer/tr_sky.cpp
-  renderer/tr_stb.cpp
   renderer/tr_stl.cpp
   renderer/tr_surface.cpp
   renderer/tr_surfacesprites.cpp

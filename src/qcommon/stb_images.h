@@ -1,8 +1,8 @@
 // JPEG and PNG images, decoded and encoded with the stb libraries
 // (docs/decisions/0012-dependencies.md).
 
-#ifndef TR_STB_H
-#define TR_STB_H
+#ifndef STB_IMAGES_H
+#define STB_IMAGES_H
 
 // Decoded images are Z_Malloc'd and freed by the caller with Z_Free. When an image
 // cannot be read, a warning is printed and *pic is NULL.
@@ -29,4 +29,4 @@ unsigned char *Compress_JPG(int *outputSize, int quality, int image_width, int i
 void SaveJPG(const char *filename, int quality, int image_width, int image_height,
              unsigned char *image_buffer);
 
-#endif // TR_STB_H
+#endif // STB_IMAGES_H

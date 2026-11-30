@@ -8,7 +8,7 @@
 
 #include "tr_local.h"
 #include "tr_stl.h"
-#include "tr_stb.h"
+#include "../qcommon/stb_images.h"
 #include "tr_font.h"
 #include "tr_WorldEffects.h"
 

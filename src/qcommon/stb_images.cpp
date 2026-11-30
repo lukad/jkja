@@ -1,10 +1,10 @@
 // JPEG and PNG images, decoded and encoded with the stb libraries
 // (docs/decisions/0012-dependencies.md).
 
-#include "tr_stb.h"
+#include "stb_images.h"
 
 #include "../game/q_shared.h"
-#include "../qcommon/qcommon.h"
+#include "qcommon.h"
 
 #include <cstring>
 #include <vector>

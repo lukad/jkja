@@ -5,7 +5,7 @@
 
 #include "../src/game/q_shared.h"
 #include "../src/qcommon/qcommon.h"
-#include "../src/renderer/tr_stb.h"
+#include "../src/qcommon/stb_images.h"
 
 #include <catch2/catch_test_macros.hpp>
 #include <miniz.h>

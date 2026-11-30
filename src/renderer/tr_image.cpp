@@ -7,7 +7,7 @@
 
 
 #include "tr_local.h"
-#include "tr_stb.h"
+#include "../qcommon/stb_images.h"
 #include <miniz.h>
 #include "../qcommon/sstring.h"
 
