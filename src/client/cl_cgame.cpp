@@ -542,6 +542,9 @@ static int CGI_R_Font_HeightPixels( const int iFontIndex, const float scale ) {
 }
 
 static void CGI_R_Font_DrawString( int ox, int oy, const char *text, const float *rgba, const int setIndex, int iMaxPixelWidth, const float scale ) {
+	if ( CL_CameraShots_Active() ) {
+		return;
+	}
 	re.Font_DrawString( ox, oy, text, rgba, setIndex, iMaxPixelWidth, scale );
 }
 
@@ -586,14 +589,23 @@ static void CGI_R_AddLightToScene( const vec3_t org, float intensity, float r, f
 }
 
 static void CGI_R_RenderScene( const refdef_t *fd ) {
-	re.RenderScene( fd );
+	refdef_t replaced;
+	if ( const refdef_t *scene = CL_CameraShots_Scene( fd, replaced ) ) {
+		re.RenderScene( scene );
+	}
 }
 
 static void CGI_R_SetColor( const float *rgba ) {
+	if ( CL_CameraShots_Active() ) {
+		return;
+	}
 	re.SetColor( rgba );
 }
 
 static void CGI_R_DrawStretchPic( float x, float y, float w, float h, float s1, float t1, float s2, float t2, qhandle_t hShader ) {
+	if ( CL_CameraShots_Active() ) {
+		return;
+	}
 	re.DrawStretchPic( x, y, w, h, s1, t1, s2, t2, hShader );
 }
 
@@ -606,10 +618,16 @@ static void CGI_R_LerpTag( orientation_t *tag, qhandle_t mod, int startFrame, in
 }
 
 static void CGI_R_DrawRotatePic( float x, float y, float w, float h, float s1, float t1, float s2, float t2, float a, qhandle_t hShader ) {
+	if ( CL_CameraShots_Active() ) {
+		return;
+	}
 	re.DrawRotatePic( x, y, w, h, s1, t1, s2, t2, a, hShader );
 }
 
 static void CGI_R_DrawRotatePic2( float x, float y, float w, float h, float s1, float t1, float s2, float t2, float a, qhandle_t hShader ) {
+	if ( CL_CameraShots_Active() ) {
+		return;
+	}
 	re.DrawRotatePic2( x, y, w, h, s1, t1, s2, t2, a, hShader );
 }
 
@@ -618,10 +636,16 @@ static void CGI_R_SetRangeFog( float range ) {
 }
 
 static void CGI_R_LAGoggles( void ) {
+	if ( CL_CameraShots_Active() ) {
+		return;
+	}
 	re.LAGoggles();
 }
 
 static void CGI_R_Scissor( float x, float y, float w, float h ) {
+	if ( CL_CameraShots_Active() ) {
+		return;
+	}
 	re.Scissor( x, y, w, h );
 }
 

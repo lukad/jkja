@@ -9,6 +9,7 @@
 # (docs/decisions/0005-platform-layer-sdl3.md).
 add_executable(jasp
   client/cl_cgame.cpp
+  client/cl_camerashots.cpp
   client/cl_cin.cpp
   client/cl_console.cpp
   client/cl_input.cpp
@@ -159,10 +160,11 @@ target_compile_definitions(jasp PRIVATE
 target_link_libraries(jasp PRIVATE miniz SDL3::SDL3)
 jasp_legacy_target(jasp)
 
-# The platform layer and the legacy renderer's use of its window are new code and are
-# held to the warnings of new code. They are not errors here, because these files include
-# headers of the legacy code.
+# New code among the engine's sources (the platform layer, the legacy renderer's use of
+# its window, the screenshot harness) is held to the warnings of new code. They are not
+# errors here, because these files include headers of the legacy code.
 set(jasp_new_sources
+  client/cl_camerashots.cpp
   renderer/qgl.cpp
   renderer/tr_glimp.cpp
   sys/sys_console.cpp

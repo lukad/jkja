@@ -407,6 +407,11 @@ void SCR_DrawScreenField( stereoFrame_t stereoFrame ) {
 		}
 	}
 
+	// A camera of the screenshot harness shows the world alone.
+	if ( CL_CameraShots_Active() ) {
+		return;
+	}
+
 	re.ProcessDissolve();
 
 	// draw downloading progress bar

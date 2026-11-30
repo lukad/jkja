@@ -449,4 +449,17 @@ void CL_GenericMenu_f(void);
 void CL_DataPad_f(void);
 void CL_EndScreenDissolve_f(void);
 
+//
+// cl_camerashots.cpp: the screenshot harness (docs/decisions/0028-screenshot-harness.md)
+//
+// Registers the command camerashots.
+void CL_CameraShots_Init(void);
+// Advances the harness; called each frame before the screen is drawn.
+void CL_CameraShots_Frame(void);
+// True while a camera of the harness replaces the view: nothing is drawn in 2D.
+bool CL_CameraShots_Active(void);
+// The scene to render in place of the one the game hands over: the scene itself, a
+// replacement filled in, or NULL for none.
+const refdef_t *CL_CameraShots_Scene(const refdef_t *scene, refdef_t &replaced);
+
 #endif //__CLIENT_H__

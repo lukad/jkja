@@ -844,6 +844,8 @@ void CL_Frame ( int msec,float fractionMsec ) {
 	// decide on the serverTime to render
 	CL_SetCGameTime();
 
+	CL_CameraShots_Frame();
+
 	if (cl_pano->integer && cls.state == CA_ACTIVE) {	//grab some panoramic shots
 		int i = 1;
 		int pref = cl_pano->integer;
@@ -1171,6 +1173,7 @@ void CL_Init( void ) {
 	Cmd_AddCommand ("clientinfo", CL_Clientinfo_f);
 	Cmd_AddCommand ("snd_restart", CL_Snd_Restart_f);
 	Cmd_AddCommand ("vid_restart", CL_Vid_Restart_f);
+	CL_CameraShots_Init();
 	Cmd_AddCommand ("disconnect", CL_Disconnect_f);
 	Cmd_AddCommand ("cinematic", CL_PlayCinematic_f);
 	Cmd_AddCommand ("ingamecinematic", CL_PlayInGameCinematic_f);
