@@ -4,6 +4,9 @@
 #include "qcommon.h"
 #include "sstring.h"	// to get Gil's string class, because MS's doesn't compile properly in here
 #include "stv_version.h"
+#include "../renderer/tr_public.h"
+
+extern refexport_t re;	// cl_main.cpp
 
 
 
@@ -669,8 +672,11 @@ void Hunk_Clear( void )
 	extern void CIN_CloseAllVideos();
 				CIN_CloseAllVideos();
 
-	extern void R_ClearStuffToStopGhoul2CrashingThings(void);
-				R_ClearStuffToStopGhoul2CrashingThings();
+	// Before the client has started a renderer, or after it has shut it down, there is
+	// nothing to clear.
+	if ( re.ClearStuffToStopGhoul2CrashingThings ) {
+		re.ClearStuffToStopGhoul2CrashingThings();
+	}
 }
 
 

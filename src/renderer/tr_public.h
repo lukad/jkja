@@ -4,7 +4,7 @@
 #include "tr_types.h"
 
 
-#define	REF_API_VERSION		11
+#define	REF_API_VERSION		12
 
 //
 // these are the functions exported by the refresh module
@@ -129,6 +129,11 @@ typedef struct {
 	void	(*CreateAutomapImage)( const char *name, const byte *pic, int width, int height,
 								   qboolean mipmap, qboolean allowPicmip, qboolean allowTC, int glWrapClampMode );
 	void	(*GetModelBounds)( refEntity_t *refEnt, vec3_t bounds1, vec3_t bounds2 );
+
+	// The engine has freed the hunk, which held the renderer's models; the renderer drops
+	// everything that pointed into it. Called by Hunk_Clear, before a level loads and at
+	// shutdown.
+	void	(*ClearStuffToStopGhoul2CrashingThings)( void );
 
 	// The weather the game asks about, through its imports WE_*. A renderer without
 	// weather answers as if there were none.

@@ -1220,7 +1220,7 @@ extern void R_ReloadFonts_f(void);
 
 // need to do this hackery so ghoul2 doesn't crash the game because of ITS hackery...
 //
-void R_ClearStuffToStopGhoul2CrashingThings(void)
+static void R_ClearStuffToStopGhoul2CrashingThings(void)
 {
 	memset( &tr, 0, sizeof( tr ) );
 
@@ -1579,6 +1579,7 @@ refexport_t *GetRefAPI ( int apiVersion ) {
 	re.InitRendererTerrain = RE_InitRendererTerrain;
 	re.CreateAutomapImage = R_CreateAutomapImage;
 	re.GetModelBounds = RE_GetModelBounds;
+	re.ClearStuffToStopGhoul2CrashingThings = R_ClearStuffToStopGhoul2CrashingThings;
 
 	re.GetWindVector = R_GetWindVector;
 	re.GetWindGusting = R_GetWindGusting;
