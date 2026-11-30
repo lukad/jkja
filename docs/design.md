@@ -556,7 +556,8 @@ and is the main design problem of M6 and M7.
 | Render smoke test | The same with a real OpenGL context on a surface nobody sees (SDL's offscreen video driver) and the sound sent to SDL's dummy device, so that texture upload and drawing run for real | from M2, needs game data and such a context |
 | Scripted input | `sys_key`, `sys_char` and `sys_mousemove` on the command line operate menus and game, `sys_clipboard` fills the clipboard, and `sys_padaxis` and `sys_padbutton` work a gamepad that exists in SDL only; with `screenshot` the result can be looked at | on demand, needs game data |
 | Play test | The checklist below, on the opening level. Played with the `linux-sanitize-release` preset: the retail game is a build without assertions, and the debug presets stop on assertions of the release that the game's own data trips; this preset is the release configuration under AddressSanitizer and UBSan, so a play test also shows the defects only an optimised build has, and the sanitizer reports the exit criteria speak of | milestone exits |
-| Image comparison | Screenshots at fixed camera positions on a fixed set of maps, new renderer against legacy renderer, perceptual difference under a threshold | M4 onwards |
+| Harness stability | The screenshot harness takes the pictures of every camera list in `tests/cameras/` twice with the legacy renderer, each in a new engine process, and `compare-images` requires them to be identical ([ADR-0028](decisions/0028-screenshot-harness.md)) | from M4, needs game data and an offscreen OpenGL context |
+| Image comparison | Screenshots at fixed camera positions on a fixed set of maps, new renderer against legacy renderer, perceptual difference under a threshold | M5 onwards |
 | Reference | Retail `jasp.exe` under Wine, for "what did the original do?" | on demand |
 
 The play-test checklist. A new game starts on `yavin1`, which holds the opening crawl
@@ -816,7 +817,7 @@ Dock, and the dialog on Windows and macOS, remain to be seen on real machines.
 - [ ] Ghoul2 model data, skeleton and bolt code moved out of the renderer
 - [ ] No graphics API calls outside the renderer
 - [ ] Renderer selected at start-up; legacy renderer is one implementation
-- [ ] Screenshot comparison harness and camera position sets
+- [x] Screenshot comparison harness and camera position sets
 
 Exit: the engine links against the null renderer alone; the legacy renderer passes the
 play test unchanged; the harness produces stable images run to run.

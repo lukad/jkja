@@ -1,0 +1,12 @@
+# Cameras of the screenshot harness on yavin1b, the opening level
+# (docs/decisions/0028-screenshot-harness.md).
+#
+# name x y z pitch yaw roll fov
+# Positions in world units, angles in degrees as the engine uses them (a positive
+# pitch looks down), the horizontal field of view in degrees.
+
+start            26  -4281  552    0  110   0  90
+start-behind     26  -4281  552    0  290   0  90
+start-up         26  -4281  560  -35  110   0  90
+start-down       26  -4281  760   40  110   0  90
+overview         26  -4281  950   25  200   0  75

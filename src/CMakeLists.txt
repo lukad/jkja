@@ -501,4 +501,26 @@ if(BUILD_TESTING)
       TIMEOUT 900
     )
   endforeach()
+
+  # The screenshot harness gives the same pictures run to run, for every camera list
+  # (docs/decisions/0028-screenshot-harness.md). Same needs as smoke-render-map.
+  file(GLOB camera_lists CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/tests/cameras/*.txt")
+  foreach(list IN LISTS camera_lists)
+    get_filename_component(map "${list}" NAME_WE)
+    add_test(
+      NAME camerashots-stable-${map}
+      COMMAND "${CMAKE_COMMAND}"
+        "-DJASP=$<TARGET_FILE:jasp>"
+        "-DCOMPARE=$<TARGET_FILE:compare-images>"
+        "-DEMULATOR=${CMAKE_CROSSCOMPILING_EMULATOR}"
+        "-DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/camerashots-stable/${map}"
+        -DMAP=${map}
+        "-DCAMERAS=${list}"
+        -P "${PROJECT_SOURCE_DIR}/cmake/CameraShotsTest.cmake"
+    )
+    set_tests_properties(camerashots-stable-${map} PROPERTIES
+      SKIP_REGULAR_EXPRESSION "^SKIPPED"
+      TIMEOUT 1500
+    )
+  endforeach()
 endif()
