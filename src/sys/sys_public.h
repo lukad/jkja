@@ -4,6 +4,10 @@
 #ifndef SYS_PUBLIC_H
 #define SYS_PUBLIC_H
 
+// True when the engine runs without a window, input devices and a sound device: the
+// cvar sys_headless, which is set on the command line.
+bool Sys_Headless(void);
+
 // A function of the game module. The caller converts it to the function's real type.
 typedef void (*sysFunction_t)(void);
 

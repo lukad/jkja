@@ -219,7 +219,7 @@ engine needs, after console and proprietary functions are dropped, is small:
 | Process | `Sys_Init`, `Sys_Quit`, `Sys_Error`, `Sys_Print`, `Sys_Milliseconds`, `Sys_GetEvent`, `Sys_QueEvent` | SDL3 events and timers |
 | Files | `Sys_ListFiles`, `Sys_FreeFileList`, `Sys_Mkdir`, `Sys_Cwd`, `Sys_DefaultBasePath`, `Sys_DefaultHomePath` | C++ `<filesystem>`, SDL3 paths |
 | Modules | `Sys_GetGameFunction`, `Sys_UnloadGame` | SDL3 shared-object loading |
-| Window | `GLimp_Init`, `GLimp_Shutdown`, `GLimp_EndFrame`, the `qgl*` function pointers | SDL3 window; a GL context for the legacy renderer |
+| Window | `Sys_GL_OpenWindow`, `Sys_GL_CloseWindow`, `Sys_GL_SwapBuffers`, `Sys_GL_SetSwapInterval`, `Sys_GL_GetProcAddress` (`sys_gl.h`), asked for by the renderer, which keeps `GLimp_*` and the `qgl*` function pointers (section 6.2) | SDL3 window and GL context |
 | Input | `IN_Init`, `IN_Shutdown`, `IN_Frame` | SDL3 keyboard, mouse, gamepad |
 | Sound device | `SNDDMA_Init`, `SNDDMA_Shutdown`, `SNDDMA_GetDMAPos`, `SNDDMA_BeginPainting`, `SNDDMA_Submit` | SDL3 audio stream |
 | Misc | `Sys_GetClipboardData`, system console | SDL3 clipboard; stdin/stdout |

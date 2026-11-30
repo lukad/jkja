@@ -6,11 +6,9 @@
 // The definitions and assignments below repeat the declarations in renderer/qgl.h, one
 // line each, in the same order.
 
-#include "sys_local.h"
-
+#include "../game/q_shared.h"
+#include "../qcommon/qcommon.h"
 #include "../renderer/qgl.h"
-
-#include <SDL3/SDL.h>
 
 void(APIENTRY *qglAccum)(GLenum op, GLfloat value);
 void(APIENTRY *qglAlphaFunc)(GLenum func, GLclampf ref);
@@ -750,7 +748,7 @@ bool bindingComplete;
 
 // Points one qgl function at the function of that name in the current OpenGL context.
 template <typename Function> void Bind(Function &pointer, const char *name) {
-	pointer = reinterpret_cast<Function>(SDL_GL_GetProcAddress(name));
+	pointer = reinterpret_cast<Function>(Sys_GL_GetProcAddress(name));
 	if (!pointer) {
 		Com_Printf("OpenGL function %s is missing\n", name);
 		bindingComplete = false;

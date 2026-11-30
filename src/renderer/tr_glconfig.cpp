@@ -1,7 +1,7 @@
 // What the renderer finds out about the OpenGL driver once there is a context: its
 // strings and limits, and the extensions the renderer uses. The code is that of the
 // release's win32/win_glimp.cpp without the parts that addressed Windows; the platform
-// layer (sys/) provides the context and GLimp_GetProcAddress.
+// layer (sys/) provides the context, and tr_glimp.cpp GLimp_GetProcAddress.
 
 #include "../server/exe_headers.h"
 

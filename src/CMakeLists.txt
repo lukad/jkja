@@ -90,6 +90,7 @@ add_executable(jasp
   renderer/tr_gamma.cpp
   renderer/tr_ghoul2.cpp
   renderer/tr_glconfig.cpp
+  renderer/tr_glimp.cpp
   renderer/tr_image.cpp
   renderer/tr_init.cpp
   renderer/tr_light.cpp
@@ -139,7 +140,6 @@ add_executable(jasp
   sys/sys_main.cpp
   sys/sys_module.cpp
   sys/sys_null_sound.cpp
-  sys/sys_null_window.cpp
   sys/sys_qgl.cpp
   sys/sys_sound.cpp
   sys/sys_window.cpp
@@ -159,9 +159,11 @@ target_compile_definitions(jasp PRIVATE
 target_link_libraries(jasp PRIVATE miniz SDL3::SDL3)
 jasp_legacy_target(jasp)
 
-# The platform layer is new code and is held to the warnings of new code. They are not
-# errors here, because its files include headers of the legacy code.
-set(jasp_sys_sources
+# The platform layer and the legacy renderer's use of its window are new code and are
+# held to the warnings of new code. They are not errors here, because these files include
+# headers of the legacy code.
+set(jasp_new_sources
+  renderer/tr_glimp.cpp
   sys/sys_console.cpp
   sys/sys_dialog.cpp
   sys/sys_files.cpp
@@ -170,15 +172,14 @@ set(jasp_sys_sources
   sys/sys_main.cpp
   sys/sys_module.cpp
   sys/sys_null_sound.cpp
-  sys/sys_null_window.cpp
   sys/sys_qgl.cpp
   sys/sys_sound.cpp
   sys/sys_window.cpp
 )
 if(MSVC)
-  set_source_files_properties(${jasp_sys_sources} PROPERTIES COMPILE_OPTIONS "/W4")
+  set_source_files_properties(${jasp_new_sources} PROPERTIES COMPILE_OPTIONS "/W4")
 else()
-  set_source_files_properties(${jasp_sys_sources} PROPERTIES
+  set_source_files_properties(${jasp_new_sources} PROPERTIES
     COMPILE_OPTIONS "-Wall;-Wextra;-Wpedantic;-Wshadow;-Wconversion")
 endif()
 

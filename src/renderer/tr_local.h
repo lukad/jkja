@@ -1413,7 +1413,7 @@ typedef void (*glFunction_t)( void );
 glFunction_t GLimp_GetProcAddress( const char *name );
 
 // The renderer's part of bringing OpenGL up: asks the driver for its strings and limits
-// and binds the extensions. The platform layer calls it once the context exists.
+// and binds the extensions. GLimp_Init calls it once the context exists.
 void		R_InitGLConfig( void );
 
 // tr_gamma.cpp: the table of GLimp_SetGamma applied to the finished frame

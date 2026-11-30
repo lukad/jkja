@@ -5,16 +5,13 @@
 
 #include "../game/q_shared.h"
 #include "../qcommon/qcommon.h"
+#include "sys_public.h"
 
 #include <string>
 
 // Adds an event to the queue that Sys_GetEvent drains. A time of 0 means now. ptr is
 // NULL or memory from Z_Malloc that the engine frees.
 void Sys_QueEvent(int time, sysEventType_t type, int value, int value2, int ptrLength, void *ptr);
-
-// True when the engine runs without a window, input devices and a sound device: the
-// cvar sys_headless, which is set on the command line.
-bool Sys_Headless(void);
 
 // The directory of the executable file, with a separator at the end; empty if it is not
 // known. The game module lies there.
@@ -67,17 +64,6 @@ void Gamepad_Frame(void);
 // Lines typed on standard input, as console events.
 void Sys_StartConsoleInput(void);
 void Sys_QueueConsoleInput(void);
-
-// Points every qgl function at the function of the current OpenGL context. Returns
-// false, having printed their names, if functions are missing.
-bool QGL_Bind(void);
-
-// Points every qgl function at a function that does nothing, for running without a
-// window (docs/design.md, section 4.5).
-void QGL_BindNothing(void);
-
-// The window when there is none: fills in glConfig and binds the qgl functions to nothing.
-void NullWindow_Init(void);
 
 // While the game is not active the sound device plays silence; the mixer goes on as
 // before, so nothing is behind when the game is active again.
