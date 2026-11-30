@@ -51,6 +51,7 @@ These components carry their own notices in their source files, which are kept i
 | MD4 message digest | `src/qcommon/md4.cpp` | Copyright 1991-1992 RSA Data Security, Inc. Derived from the RSA Data Security, Inc. MD4 Message-Digest Algorithm. |
 | OpenGL extension header | `src/renderer/glext.h` | Copyright 1991-2000 Silicon Graphics, Inc. SGI Free Software License B, version 1.1. |
 | stb_image 2.34 and stb_image_write 1.19, unmodified, from commit `6b5799b` of github.com/nothings/stb | `external/stb/` | By Sean Barrett and contributors. Public domain, or MIT licence at the user's choice; see `external/stb/LICENSE`. |
+| nanosvg (nanosvg.h and nanosvgrast.h), unmodified, from commit `239e102` of github.com/memononen/nanosvg | `external/nanosvg/` | Copyright 2013-14 Mikko Mononen. zlib licence; see `external/nanosvg/LICENSE.txt`. |
 
 Some engine files carry a copyright line of id Software, Inc. (1999-2000) from the Quake
 III Arena code the game was built on; they are part of the release described under

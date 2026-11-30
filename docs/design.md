@@ -191,6 +191,7 @@ Decided in [ADR-0012](decisions/0012-dependencies.md):
 | JPEG and PNG decode; screenshot encode | jpeg-6, Raven's PNG code | stb_image, stb_image_write | committed, `external/stb/` |
 | TGA decode | the renderer's own loader | unchanged | in the tree |
 | MP3 decode | Xing decoder (portable C, GPL) | unchanged; replaced only if it causes trouble | in the tree |
+| SVG rasterising, for the icon | none | nanosvg ([ADR-0026](decisions/0026-project-icon.md)) | committed, `external/nanosvg/` |
 | Unit tests | none | Catch2 | downloaded and built by the project |
 | Memory debugging | SmartHeap | AddressSanitizer | compiler |
 | Force feedback | Immersion | removed; SDL haptics if wanted later | |
