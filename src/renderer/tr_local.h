@@ -814,7 +814,7 @@ Ghoul2 Insert End
 typedef struct model_s {
 	char		name[MAX_QPATH];
 	modtype_t	type;
-	int			index;				// model = tr.models[model->mod_index]
+	int			index;				// model = R_GetModelByHandle( model->index )
 	
 	int			dataSize;			// just for listing purposes
 /*
@@ -841,7 +841,7 @@ typedef struct {
 } trModel_t;
 
 void		R_ModelInit (void);
-void		R_ModelHashClear (void);
+void		R_ModelTableClear (void);
 model_t		*R_GetModelByHandle( qhandle_t hModel );
 void		R_LerpTag( orientation_t *tag, qhandle_t handle, int startFrame, int endFrame, 
 					 float frac, const char *tagName );
@@ -1053,8 +1053,6 @@ typedef struct {
 	// put large tables at the end, so most elements will be
 	// within the +/32K indexed range on risc processors
 	//
-	model_t					*models[MAX_MOD_KNOWN];
-	int						numModels;
 	trModel_t				modelData[MAX_MOD_KNOWN];	// under the same handles as models
 
 	world_t					bspModels[MAX_SUB_BSP];

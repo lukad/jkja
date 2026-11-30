@@ -28,6 +28,11 @@ typedef	struct modelHash_s
 #define FILE_HASH_SIZE		1024
 static	modelHash_t 		*mhHashTable[FILE_HASH_SIZE];
 
+// The model table: a model's handle is its index. It is not in tr, so that it can leave the
+// renderer (docs/decisions/0027-renderer-boundary.md), and is cleared where tr is.
+static	model_t			*models[MAX_MOD_KNOWN];
+static	int				numModels;
+
 
 /*
 Ghoul2 Insert End
@@ -413,11 +418,11 @@ model_t	*R_GetModelByHandle( qhandle_t index ) {
 	model_t		*mod;
 
 	// out of range gets the defualt model
-	if ( index < 1 || index >= tr.numModels ) {
-		return tr.models[0];
+	if ( index < 1 || index >= numModels ) {
+		return models[0];
 	}
 
-	mod = tr.models[index];
+	mod = models[index];
 
 	return mod;
 }
@@ -430,14 +435,14 @@ model_t	*R_GetModelByHandle( qhandle_t index ) {
 model_t *R_AllocModel( void ) {
 	model_t		*mod;
 
-	if ( tr.numModels == MAX_MOD_KNOWN ) {
+	if ( numModels == MAX_MOD_KNOWN ) {
 		return NULL;
 	}
 
-	mod = (model_t*) Hunk_Alloc( sizeof( *tr.models[tr.numModels] ), qtrue );
-	mod->index= tr.numModels;
-	tr.models[tr.numModels] = mod;
-	tr.numModels++;
+	mod = (model_t*) Hunk_Alloc( sizeof( *models[numModels] ), qtrue );
+	mod->index= numModels;
+	models[numModels] = mod;
+	numModels++;
 
 	return mod;
 }
@@ -547,7 +552,7 @@ Ghoul2 Insert Start
 	//
 	for (mh=mhHashTable[hash]; mh; mh=mh->next) {
 		if (Q_stricmp(mh->name, name) == 0) {
-			if (tr.models[mh->handle]->type == MOD_BAD)
+			if (models[mh->handle]->type == MOD_BAD)
 			{
 				return 0;
 			}
@@ -924,13 +929,15 @@ void RE_BeginRegistration( glconfig_t *glconfigOut ) {
 
 /*
 ===============
-R_ModelHashClear
+R_ModelTableClear
 
 Forgets the registered models without touching the memory they were in
 ===============
 */
-void R_ModelHashClear( void ) 
+void R_ModelTableClear( void ) 
 {
+	memset(models, 0, sizeof(models));
+	numModels = 0;
 	memset(mhHashTable, 0, sizeof(mhHashTable));
 }
 
@@ -947,7 +954,7 @@ void R_ModelInit( void )
 	model_t		*mod;
 
 	// leave a space for NULL model
-	tr.numModels = 0;
+	R_ModelTableClear();
 
 	mod = R_AllocModel();
 	mod->type = MOD_BAD;
@@ -975,8 +982,8 @@ void R_Modellist_f( void ) {
 	int		lods;
 
 	total = 0;
-	for ( i = 1 ; i < tr.numModels; i++ ) {
-		mod = tr.models[i];
+	for ( i = 1 ; i < numModels; i++ ) {
+		mod = models[i];
 		switch (mod->type)
 		{
 			default:
