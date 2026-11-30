@@ -1,5 +1,6 @@
 # Checks the macOS application bundle (docs/decisions/0024-macos-application-bundle.md):
-# its layout, its signature, and the minimum macOS version of the code in it.
+# its layout with the icon (docs/decisions/0026-project-icon.md), its signature, and the
+# minimum macOS version of the code in it.
 #
 #   cmake -DBUNDLE=<path of the .app> -DEXECUTABLE=<name> -DMODULE=<file name>
 #         -DMINIMUM=<version> -P CheckBundle.cmake
@@ -11,7 +12,8 @@ foreach(variable IN ITEMS BUNDLE EXECUTABLE MODULE MINIMUM)
 endforeach()
 
 set(code "${BUNDLE}/Contents/MacOS/${EXECUTABLE}" "${BUNDLE}/Contents/MacOS/${MODULE}")
-foreach(file IN ITEMS "${BUNDLE}/Contents/Info.plist" ${code})
+set(icon "${BUNDLE}/Contents/Resources/jasp.icns")
+foreach(file IN ITEMS "${BUNDLE}/Contents/Info.plist" "${icon}" ${code})
   if(NOT EXISTS "${file}")
     message(FATAL_ERROR "The bundle has no ${file}")
   endif()

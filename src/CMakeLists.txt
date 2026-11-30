@@ -357,12 +357,69 @@ jasp_legacy_target(jagame)
 target_compile_definitions(jasp PRIVATE "JASP_GAME_MODULE_FILE=\"$<TARGET_FILE_NAME:jagame>\"")
 add_dependencies(jasp jagame)
 
+# The identifier of the program, for macOS and for the window system on Linux
+# (docs/decisions/0024-macos-application-bundle.md, docs/decisions/0026-project-icon.md).
+set(jasp_identifier "io.github.lukad.jasp")
+target_compile_definitions(jasp PRIVATE "JASP_APP_IDENTIFIER=\"${jasp_identifier}\"")
+
+# The icon in each platform's form, made from packaging/jasp.svg
+# (docs/decisions/0026-project-icon.md). The window's icon is built into the engine.
+set(jasp_icon_dir "${CMAKE_CURRENT_BINARY_DIR}/icon")
+set(jasp_icon_sizes 16 22 24 32 48 64 128 256 512)
+set(jasp_icon_pngs "")
+foreach(size IN LISTS jasp_icon_sizes)
+  list(APPEND jasp_icon_pngs "${jasp_icon_dir}/png/${size}.png")
+endforeach()
+add_custom_command(
+  OUTPUT
+    "${jasp_icon_dir}/jasp.ico"
+    "${jasp_icon_dir}/jasp.icns"
+    "${jasp_icon_dir}/jasp_icon.cpp"
+    ${jasp_icon_pngs}
+  COMMAND make-icon "${PROJECT_SOURCE_DIR}/packaging/jasp.svg" "${jasp_icon_dir}"
+  DEPENDS make-icon "${PROJECT_SOURCE_DIR}/packaging/jasp.svg"
+  COMMENT "Making the icon"
+  VERBATIM
+)
+target_sources(jasp PRIVATE "${jasp_icon_dir}/jasp_icon.cpp")
+
+# On Windows the executable carries the icon as a resource.
+if(WIN32)
+  target_sources(jasp PRIVATE sys/jasp.rc)
+  target_include_directories(jasp PRIVATE "${jasp_icon_dir}")
+  set_source_files_properties(sys/jasp.rc PROPERTIES OBJECT_DEPENDS "${jasp_icon_dir}/jasp.ico")
+endif()
+
+# On Linux, `cmake --install <build directory> --prefix <directory>` installs the engine
+# with a desktop entry and the icon, from which most Wayland compositors take the icon of
+# the window. The module lies beside the engine, where the engine looks for it.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  install(TARGETS jasp jagame RUNTIME DESTINATION bin LIBRARY DESTINATION bin)
+  foreach(size IN LISTS jasp_icon_sizes)
+    install(FILES "${jasp_icon_dir}/png/${size}.png"
+      DESTINATION "share/icons/hicolor/${size}x${size}/apps"
+      RENAME "${jasp_identifier}.png")
+  endforeach()
+  install(FILES "${PROJECT_SOURCE_DIR}/packaging/jasp.svg"
+    DESTINATION "share/icons/hicolor/scalable/apps"
+    RENAME "${jasp_identifier}.svg")
+  # The entry names the installed engine, whose place is known only when installing.
+  install(CODE "
+    set(jasp_name \"Jedi Academy\")
+    set(jasp_identifier \"${jasp_identifier}\")
+    set(jasp_executable \"\${CMAKE_INSTALL_PREFIX}/bin/$<TARGET_FILE_NAME:jasp>\")
+    set(jasp_entry \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/share/applications/\${jasp_identifier}.desktop\")
+    message(STATUS \"Installing: \${jasp_entry}\")
+    configure_file(\"${PROJECT_SOURCE_DIR}/packaging/jasp.desktop.in\" \"\${jasp_entry}\" @ONLY)
+  ")
+endif()
+
 # On macOS the engine and the module are also put into an application bundle, which is
 # signed ad hoc (docs/decisions/0024-macos-application-bundle.md). The bare executable
 # beside it is what the tests run.
 if(APPLE)
   set(jasp_bundle_name "Jedi Academy")
-  set(jasp_bundle_identifier "io.github.lukad.jasp")
+  set(jasp_bundle_identifier "${jasp_identifier}")
   set(jasp_bundle_executable "jasp")
   set(jasp_bundle "${CMAKE_BINARY_DIR}/${jasp_bundle_name}.app")
   configure_file("${PROJECT_SOURCE_DIR}/cmake/Info.plist.in"
@@ -373,8 +430,11 @@ if(APPLE)
     OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/bundle.stamp"
     COMMAND "${CMAKE_COMMAND}" -E rm -rf "${jasp_bundle}"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${jasp_bundle}/Contents/MacOS"
+      "${jasp_bundle}/Contents/Resources"
     COMMAND "${CMAKE_COMMAND}" -E copy "${CMAKE_CURRENT_BINARY_DIR}/Info.plist"
       "${jasp_bundle}/Contents/Info.plist"
+    COMMAND "${CMAKE_COMMAND}" -E copy "${jasp_icon_dir}/jasp.icns"
+      "${jasp_bundle}/Contents/Resources/jasp.icns"
     COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:jasp>"
       "${jasp_bundle}/Contents/MacOS/${jasp_bundle_executable}"
     COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:jagame>"
@@ -382,7 +442,7 @@ if(APPLE)
     COMMAND codesign --force --sign - "${jasp_bundle}/Contents/MacOS/$<TARGET_FILE_NAME:jagame>"
     COMMAND codesign --force --sign - "${jasp_bundle}"
     COMMAND "${CMAKE_COMMAND}" -E touch "${CMAKE_CURRENT_BINARY_DIR}/bundle.stamp"
-    DEPENDS jasp jagame "${CMAKE_CURRENT_BINARY_DIR}/Info.plist"
+    DEPENDS jasp jagame "${CMAKE_CURRENT_BINARY_DIR}/Info.plist" "${jasp_icon_dir}/jasp.icns"
     COMMENT "Assembling and signing ${jasp_bundle_name}.app"
     VERBATIM
   )

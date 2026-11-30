@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=@jasp_name@
+Exec="@jasp_executable@"
+Icon=@jasp_identifier@
+StartupWMClass=@jasp_identifier@
+Terminal=false
+Categories=Game;ActionGame;

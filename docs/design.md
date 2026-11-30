@@ -123,6 +123,7 @@ docs/
   design.md            this document
   decisions/           ADRs
 external/              single-header libraries, unmodified
+packaging/             the icon (SVG) and the Linux desktop entry
 shaders/               shader sources for the new renderer
 src/
   qcommon/             common, cvars, commands, filesystem, collision, memory

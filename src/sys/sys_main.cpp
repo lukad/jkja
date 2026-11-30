@@ -299,6 +299,10 @@ int main(int argc, char **argv) {
 		}
 	}
 
+	// The identifier names the program to the window system: the Wayland app ID and the X11
+	// window class, which a desktop entry matches (docs/decisions/0026-project-icon.md).
+	SDL_SetAppMetadata(sysWindowTitle, NULL, JASP_APP_IDENTIFIER);
+
 	// get the initial time base
 	Sys_Milliseconds();
 

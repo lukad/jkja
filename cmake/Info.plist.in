@@ -6,6 +6,8 @@
 	<string>@jasp_bundle_name@</string>
 	<key>CFBundleExecutable</key>
 	<string>@jasp_bundle_executable@</string>
+	<key>CFBundleIconFile</key>
+	<string>jasp</string>
 	<key>CFBundleIdentifier</key>
 	<string>@jasp_bundle_identifier@</string>
 	<key>CFBundleInfoDictionaryVersion</key>

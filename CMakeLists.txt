@@ -55,6 +55,11 @@ else()
   message(FATAL_ERROR "Unsupported processor: ${CMAKE_SYSTEM_PROCESSOR}. Supported: x86-64, arm64.")
 endif()
 
+# The Windows executable carries a resource, the icon (docs/decisions/0026-project-icon.md).
+if(WIN32)
+  enable_language(RC)
+endif()
+
 include(CTest)
 include(cmake/StrictWarnings.cmake)
 include(cmake/LegacyTarget.cmake)

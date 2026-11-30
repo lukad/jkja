@@ -170,6 +170,16 @@ void GLimp_Init(void) {
 	if (!window) {
 		Com_Error(ERR_FATAL, "GLimp_Init() - could not open a window: %s\n", SDL_GetError());
 	}
+
+	// The project's icon (docs/decisions/0026-project-icon.md). Where the window system
+	// takes no icon from the window, nothing changes.
+	if (SDL_Surface *icon = SDL_CreateSurfaceFrom(sysIconSize, sysIconSize, SDL_PIXELFORMAT_RGBA32,
+	                                              const_cast<unsigned char *>(sysIconPixels),
+	                                              sysIconSize * 4)) {
+		SDL_SetWindowIcon(window, icon);
+		SDL_DestroySurface(icon);
+	}
+
 	context = SDL_GL_CreateContext(window);
 	if (!context) {
 		const char *reason = SDL_GetError();

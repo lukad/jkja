@@ -123,6 +123,10 @@ presets run only in CI.
 From M1 the build produces the engine (`jasp`), the game module (`jagame` plus the
 architecture), the unit tests (`tests/`, Catch2) and the repository tools; on macOS
 also the application bundle `Jedi Academy.app`, which the test `macos-bundle` checks.
+The icon is made from `packaging/jasp.svg` by `tools/make-icon` during the build
+([ADR-0026](docs/decisions/0026-project-icon.md)). On Linux,
+`cmake --install build/<preset> --prefix ~/.local` installs the engine with a desktop
+entry and the icon, which most Wayland compositors need to show it.
 Started without `fs_basepath`, the engine looks for the game data where an earlier start
 remembered it, then beside the executable, and otherwise asks with a folder dialog,
 except with `sys_headless`

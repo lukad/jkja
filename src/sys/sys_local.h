@@ -39,6 +39,11 @@ void Sys_WindowMoved(int x, int y);
 // The title of the window, and of the window that shows a fatal error.
 inline constexpr char sysWindowTitle[] = "Jedi Academy";
 
+// The project's icon as RGBA bytes, sysIconSize pixels square, made by tools/make-icon
+// (docs/decisions/0026-project-icon.md).
+extern const int sysIconSize;
+extern const unsigned char sysIconPixels[];
+
 // Input devices.
 void IN_Init(void);
 void IN_Shutdown(void);

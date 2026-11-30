@@ -1,0 +1,3 @@
+// The icon of jasp.exe, which the Explorer shows (docs/decisions/0026-project-icon.md).
+// jasp.ico is made in the build directory by tools/make-icon.
+1 ICON "jasp.ico"
