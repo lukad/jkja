@@ -53,5 +53,19 @@ void		RE_RegisterModels_DeleteAll(void);
 // those of earlier levels while the cache is over r_modelpoolmegs. Returns qtrue if
 // anything was freed.
 qboolean	RE_RegisterModels_LevelLoadEnd(qboolean bDeleteEverythingNotUsedThisLevel = qfalse );
+void		RE_RegisterModels_Info_f(void);
+
+// For the loaders of model files. GetDiskFile returns the cached data of a file, or reads
+// it from disk; Malloc keeps the data of a file just read in the cache, or returns the
+// cached data and sets *pqbAlreadyFound.
+qboolean	RE_RegisterModels_GetDiskFile(const char *psModelFileName, void **ppvBuffer, qboolean *pqbAlreadyCached);
+void*		RE_RegisterModels_Malloc(int iSize, void *pvDiskBufferIfJustLoaded, const char *psModelFileName, qboolean *pqbAlreadyFound, memtag_t eTag);
+// The surfaces of a Ghoul2 mesh whose shaders the renderer looked up at the first load.
+void		RE_RegisterModels_StoreGhoul2ShaderSurface(const char *psModelFileName, int iSurface);
+int			RE_RegisterModels_GetGhoul2ShaderSurfaces(const char *psModelFileName, const int **ppiSurfaces);
+
+// The texts of animation.cfg files, read once (models.cpp).
+int			RE_GetAnimationCFG(const char *psCFGFilename, char *psDest, int iDestSize);
+void		RE_AnimationCFGs_DeleteAll(void);
 
 #endif

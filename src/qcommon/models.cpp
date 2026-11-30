@@ -1,11 +1,10 @@
-// The model file cache and the cache of animation.cfg texts, moved verbatim from
+// The model file cache and the cache of animation.cfg texts, moved from
 // renderer/tr_model.cpp and renderer/tr_image.cpp: they hold file data that game logic
-// needs whatever renderer runs (docs/decisions/0027-renderer-boundary.md). The renderer's
-// header is included until the declarations have moved too.
+// needs whatever renderer runs (docs/decisions/0027-renderer-boundary.md).
 
 #include "../server/exe_headers.h"
 
-#include "../renderer/tr_local.h"
+#include "models.h"
 #include "sstring.h"
 
 // This stuff looks a bit messy, but it's kept here as black box, and nothing appears in any .H files for other 
@@ -288,7 +287,6 @@ void RE_RegisterModels_DeleteAll(void)
 		itModel = CachedModels->erase(itModel);			
 	}
 
-	extern void RE_AnimationCFGs_DeleteAll(void);
 	RE_AnimationCFGs_DeleteAll();
 }
 
