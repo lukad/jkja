@@ -32,6 +32,7 @@ add_executable(jasp
   ghoul2/G2_bones.cpp
   ghoul2/G2_misc.cpp
   ghoul2/G2_savetables.cpp
+  ghoul2/G2_skeleton.cpp
   ghoul2/G2_surfaces.cpp
   ghoul2/matcomp.c
   mp3code/cdct.c
