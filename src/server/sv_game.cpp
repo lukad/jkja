@@ -650,9 +650,11 @@ Ghoul2 Insert End
 
 	sv.entityParsePoint = CM_EntityString();
 
-	// use the current msec count for a random seed
+	// use the current msec count for a random seed; a run at a fixed frame time is meant to
+	// be repeatable and gets a fixed one (docs/decisions/0028-screenshot-harness.md)
+	const int randomSeed = Cvar_VariableIntegerValue( "fixedtime" ) ? 0 : com_frameTime;
 	Z_TagFree(TAG_G_ALLOC);
-	ge->Init( sv_mapname->string, sv_spawntarget->string, sv_mapChecksum->integer, CM_EntityString(), sv.time, com_frameTime, Com_Milliseconds(), eSavedGameJustLoaded, qbLoadTransition );
+	ge->Init( sv_mapname->string, sv_spawntarget->string, sv_mapChecksum->integer, CM_EntityString(), sv.time, randomSeed, Com_Milliseconds(), eSavedGameJustLoaded, qbLoadTransition );
 
 	if(!Q_stricmp(sv_mapname->string, "t1_rail") )
 	{
