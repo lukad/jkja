@@ -46,6 +46,7 @@ struct CachedEndianedModelBinary_s
 	void	*pModelDiskImage;
 	int		iAllocSize;		// may be useful for mem-query, but I don't actually need it
 	ShaderRegisterData_t ShaderRegisterData;
+	vector<int> Ghoul2ShaderSurfaces;	// surfaces of a Ghoul2 mesh whose shaders are looked up again on a cache hit
 
 	int		iLastLevelUsedOn;
 
@@ -81,6 +82,33 @@ void RE_RegisterModels_StoreShaderRequest(const char *psModelFileName, const cha
 
 		ModelBin.ShaderRegisterData.push_back( StringOffsetAndShaderIndexDest_t( iNameOffset,iPokeOffset) );
 	}
+}
+
+// The shaders of a Ghoul2 mesh's surfaces are kept by the renderer under the model's
+// handle, not in the file's data; the cache remembers which surfaces had one, in the order
+// they were looked up (docs/decisions/0027-renderer-boundary.md).
+void RE_RegisterModels_StoreGhoul2ShaderSurface(const char *psModelFileName, int iSurface)
+{
+	char sModelName[MAX_QPATH];
+
+	Q_strncpyz(sModelName,psModelFileName,sizeof(sModelName));
+	Q_strlwr  (sModelName);
+
+	CachedEndianedModelBinary_t &ModelBin = (*CachedModels)[sModelName];
+	assert(ModelBin.pModelDiskImage);
+	ModelBin.Ghoul2ShaderSurfaces.push_back(iSurface);
+}
+
+int RE_RegisterModels_GetGhoul2ShaderSurfaces(const char *psModelFileName, const int **ppiSurfaces)
+{
+	char sModelName[MAX_QPATH];
+
+	Q_strncpyz(sModelName,psModelFileName,sizeof(sModelName));
+	Q_strlwr  (sModelName);
+
+	const CachedEndianedModelBinary_t &ModelBin = (*CachedModels)[sModelName];
+	*ppiSurfaces = ModelBin.Ghoul2ShaderSurfaces.empty() ? NULL : &ModelBin.Ghoul2ShaderSurfaces[0];
+	return ModelBin.Ghoul2ShaderSurfaces.size();
 }
 
 

@@ -837,6 +837,7 @@ typedef struct {
 	bmodel_t	*bmodel;			// only if type == MOD_BRUSH
 	md3Header_t	*md3[MD3_MAX_LODS];	// only if type == MOD_MESH
 	bool		bspInstance;		// model is a bsp instance
+	int			*ghoul2SurfShaders;	// only if type == MOD_MDXM: the shader of each surface
 } trModel_t;
 
 void		R_ModelInit (void);
@@ -1351,6 +1352,8 @@ void		RE_RegisterMedia_LevelLoadEnd(void);
 qboolean	RE_RegisterModels_LevelLoadEnd(qboolean bDeleteEverythingNotUsedThisLevel = qfalse );
 void*		RE_RegisterModels_Malloc(int iSize, void *pvDiskBufferIfJustLoaded, const char *psModelFileName, qboolean *pqbAlreadyFound, memtag_t eTag);
 void		RE_RegisterModels_StoreShaderRequest(const char *psModelFileName, const char *psShaderName, const int *piShaderIndexPoke);
+void		RE_RegisterModels_StoreGhoul2ShaderSurface(const char *psModelFileName, int iSurface);
+int			RE_RegisterModels_GetGhoul2ShaderSurfaces(const char *psModelFileName, const int **ppiSurfaces);
 void		RE_RegisterModels_Info_f(void);
 //void		RE_RegisterImages_LevelLoadBegin(const char *psMapName);
 qboolean	RE_RegisterImages_LevelLoadEnd(void);

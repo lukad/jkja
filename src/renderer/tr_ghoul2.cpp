@@ -355,7 +355,7 @@ void RenderSurfaces(CRenderSurface &RS)
 			int		j;
 			
 			// match the surface name to something in the skin file
-			shader = R_GetShaderByHandle( surfInfo->shaderIndex );	//tr.defaultShader;
+			shader = R_GetShaderByHandle( R_ModelData( RS.currentModel )->ghoul2SurfShaders[surface->thisSurfaceIndex] );	//tr.defaultShader;
 			for ( j = 0 ; j < RS.skin->numSurfaces ; j++ )
 			{
 				// the names have both been lowercased
@@ -368,7 +368,7 @@ void RenderSurfaces(CRenderSurface &RS)
 		} 
 		else 
 		{
-			shader = R_GetShaderByHandle( surfInfo->shaderIndex );
+			shader = R_GetShaderByHandle( R_ModelData( RS.currentModel )->ghoul2SurfShaders[surface->thisSurfaceIndex] );
 		}
 
 		// we will add shadows even if the main object isn't visible in the view
@@ -1401,6 +1401,53 @@ Bone  52:   "face_always_":
 
 */
 
+// The shaders of a Ghoul2 mesh's surfaces go into the renderer's table under the model's
+// handle, not into the file's data. A first load looks up the shader of every surface, in
+// the file's order, and the cache remembers the surfaces that got one; a model found in the
+// cache looks up those again, as the cache's replay of shader requests did
+// (docs/decisions/0027-renderer-boundary.md).
+static void R_RegisterGhoul2Shaders( const model_t *mod, const char *mod_name, qboolean bFromCache )
+{
+	const mdxmHeader_t		*mdxm = mod->mdxm;
+	int						*shaders = (int *)Hunk_Alloc( mdxm->numSurfaces * sizeof( int ), qtrue );
+	mdxmHierarchyOffsets_t	*surfIndexes = (mdxmHierarchyOffsets_t *)((byte *)mdxm + sizeof(mdxmHeader_t));
+	mdxmSurfHierarchy_t		*surfInfo;
+	shader_t				*sh;
+	int						i;
+
+	R_ModelData( mod )->ghoul2SurfShaders = shaders;
+
+	if ( bFromCache )
+	{
+		const int	*piSurfaces;
+		const int	iSurfaces = RE_RegisterModels_GetGhoul2ShaderSurfaces( mod_name, &piSurfaces );
+
+		for ( i = 0 ; i < iSurfaces ; i++ )
+		{
+			surfInfo = (mdxmSurfHierarchy_t *)((byte *)surfIndexes + surfIndexes->offsets[piSurfaces[i]]);
+			sh = R_FindShader( surfInfo->shader, lightmapsNone, stylesDefault, qtrue );
+			shaders[piSurfaces[i]] = sh->defaultShader ? 0 : sh->index;
+		}
+		return;
+	}
+
+	surfInfo = (mdxmSurfHierarchy_t *)( (byte *)mdxm + mdxm->ofsSurfHierarchy);
+	for ( i = 0 ; i < mdxm->numSurfaces ; i++ )
+	{
+		assert( (byte *)surfInfo == (byte *)surfIndexes + surfIndexes->offsets[i] );
+
+		sh = R_FindShader( surfInfo->shader, lightmapsNone, stylesDefault, qtrue );
+		shaders[i] = sh->defaultShader ? surfInfo->shaderIndex : sh->index;
+		if ( shaders[i] )
+		{
+			RE_RegisterModels_StoreGhoul2ShaderSurface( mod_name, i );
+		}
+
+		// find the next surface
+		surfInfo = (mdxmSurfHierarchy_t *)( (byte *)surfInfo + (int)( offsetof( mdxmSurfHierarchy_t, childIndexes ) + surfInfo->numChildren * sizeof( ((mdxmSurfHierarchy_t *)0)->childIndexes[0] ) ));
+	}
+}
+
 qboolean R_LoadMDXM( model_t *mod, void *buffer, const char *mod_name, qboolean &bAlreadyCached ) {
 	int					i, l, j;
 	mdxmHeader_t		*pinmodel, *mdxm;
@@ -1408,7 +1455,6 @@ qboolean R_LoadMDXM( model_t *mod, void *buffer, const char *mod_name, qboolean 
 	mdxmSurface_t		*surf;
 	int					version;
 	int					size;
-	shader_t			*sh;
 	mdxmSurfHierarchy_t	*surfInfo;
 
 
@@ -1517,6 +1563,7 @@ qboolean R_LoadMDXM( model_t *mod, void *buffer, const char *mod_name, qboolean 
 
 	if (bAlreadyFound)
 	{
+		R_RegisterGhoul2Shaders( mod, mod_name, qtrue );
 		return qtrue;	// All done. Stop, go no further, do not LittleLong(), do not pass Go...
 	}
 
@@ -1541,20 +1588,6 @@ qboolean R_LoadMDXM( model_t *mod, void *buffer, const char *mod_name, qboolean 
 		for (j=0; j<surfInfo->numChildren; j++)
 		{
 			LL(surfInfo->childIndexes[j]);
-		}
-
-		// get the shader name
-		sh = R_FindShader( surfInfo->shader, lightmapsNone, stylesDefault, qtrue );
-		// insert it in the surface list
-		
-		if ( !sh->defaultShader ) 
-		{
-			surfInfo->shaderIndex = sh->index;
-		}
-
-		if (surfInfo->shaderIndex)
-		{
-			RE_RegisterModels_StoreShaderRequest(mod_name, &surfInfo->shader[0], &surfInfo->shaderIndex);		
 		}
 
 		// find the next surface
@@ -1621,6 +1654,7 @@ qboolean R_LoadMDXM( model_t *mod, void *buffer, const char *mod_name, qboolean 
 		lod = (mdxmLOD_t *)( (byte *)lod + lod->ofsEnd );
 	}
 
+	R_RegisterGhoul2Shaders( mod, mod_name, qfalse );
 	return qtrue;
 }
 
