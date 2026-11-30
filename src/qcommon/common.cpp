@@ -1233,11 +1233,6 @@ void Com_SetOrgAngles(vec3_t org,vec3_t angles)
 	VectorCopy(angles,cangles);
 }
 
-#ifdef G2_PERFORMANCE_ANALYSIS
-void G2Time_ResetTimers(void);
-void G2Time_ReportTimers(void);
-#endif
-
 #pragma warning (disable: 4701)	//local may have been used without init (timing info vars)
 void Com_Frame( void ) {
 try 

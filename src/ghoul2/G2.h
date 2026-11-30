@@ -191,6 +191,19 @@ int			G2API_GetSurfaceRenderStatus(CGhoul2Info *ghlInfo, const char *surfaceName
 void		G2_ConstructGhoulSkeleton( CGhoul2Info_v &ghoul2,const int frameNum,bool checkForNewOrigin,const vec3_t scale);
 void		G2_GetBoltMatrixLow(CGhoul2Info &ghoul2,int boltNum,const vec3_t scale,mdxaBone_t &retMatrix);
 void		G2_TimingModel(boneInfo_t &bone,int time,int numFramesInFile,int &currentFrame,int &newFrame,float &lerp);
+void		G2_TransformGhoulBones(boneInfo_v &rootBoneList,mdxaBone_t &rootMatrix, CGhoul2Info &ghoul2, int time,bool smooth=true);
+void		G2_Sort_Models(CGhoul2Info_v &ghoul2, int * const modelList, int * const modelCount);
+void		RootMatrix(CGhoul2Info_v &ghoul2,int time,const vec3_t scale,mdxaBone_t &retMatrix);
+void		Multiply_3x4Matrix(mdxaBone_t *out,const mdxaBone_t *in2,const mdxaBone_t *in);
+extern bool	HackadelicOnClient; // means this is a render traversal
+#ifdef G2_PERFORMANCE_ANALYSIS
+extern int	G2Time_RB_SurfaceGhoul;
+void		G2Time_ResetTimers(void);
+void		G2Time_ReportTimers(void);
+#endif
+
+// From G2_misc.cpp
+void		Create_Matrix(const float *angle, mdxaBone_t *matrix);
 
 
 bool G2_SetupModelPointers(CGhoul2Info_v &ghoul2); // returns true if any model is properly set up

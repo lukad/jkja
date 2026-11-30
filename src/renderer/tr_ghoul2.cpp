@@ -29,7 +29,9 @@
 #ifdef G2_PERFORMANCE_ANALYSIS
 #include "../qcommon/timing.h"
 timing_c G2PerformanceTimer_RB_SurfaceGhoul;
+#endif
 
+#ifdef G2_PERFORMANCE_ANALYSIS
 int G2PerformanceCounter_G2_TransformGhoulBones = 0;
 
 int G2Time_RB_SurfaceGhoul = 0;
@@ -1807,7 +1809,7 @@ void G2_TransformBone (int child,CBoneCache &BC)
 #define		GHOUL2_RAG_STARTED						0x0010
 
 // start the recursive hirearchial bone transform and lerp process for this model
-void G2_TransformGhoulBones(boneInfo_v &rootBoneList,mdxaBone_t &rootMatrix, CGhoul2Info &ghoul2, int time,bool smooth=true)
+void G2_TransformGhoulBones(boneInfo_v &rootBoneList,mdxaBone_t &rootMatrix, CGhoul2Info &ghoul2, int time,bool smooth)
 {
 #ifdef G2_PERFORMANCE_ANALYSIS
 	G2PerformanceCounter_G2_TransformGhoulBones++;
@@ -2426,7 +2428,7 @@ void RenderSurfaces(CRenderSurface &RS)
 // on the previous model, since it ensures the model being attached to is built and rendered first.
 
 // NOTE!! This assumes at least one model will NOT have a parent. If it does - we are screwed
-static void G2_Sort_Models(CGhoul2Info_v &ghoul2, int * const modelList, int * const modelCount)
+void G2_Sort_Models(CGhoul2Info_v &ghoul2, int * const modelList, int * const modelCount)
 {
 	int		startPoint, endPoint;
 	int		i, boltTo, j;
@@ -2488,7 +2490,7 @@ static void G2_Sort_Models(CGhoul2Info_v &ghoul2, int * const modelList, int * c
 
 
 
-static void RootMatrix(CGhoul2Info_v &ghoul2,int time,const vec3_t scale,mdxaBone_t &retMatrix)
+void RootMatrix(CGhoul2Info_v &ghoul2,int time,const vec3_t scale,mdxaBone_t &retMatrix)
 {
 	int i;
 	for (i=0; i<ghoul2.size(); i++)
