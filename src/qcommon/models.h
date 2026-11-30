@@ -46,6 +46,10 @@ Ghoul2 Insert End
 model_t		*R_GetModelByHandle( qhandle_t hModel );
 qhandle_t	RE_RegisterModel( const char *name );
 
+// The loaders of Ghoul2 files (ghoul2/G2_models.cpp).
+qboolean	R_LoadMDXM (model_t *mod, void *buffer, const char *name, qboolean &bAlreadyCached );
+qboolean	R_LoadMDXA (model_t *mod, void *buffer, const char *name, qboolean &bAlreadyCached );
+
 // The model file cache (models.cpp). The engine sets it up and empties it.
 void		RE_RegisterModels_Init(void);
 void		RE_RegisterModels_DeleteAll(void);
