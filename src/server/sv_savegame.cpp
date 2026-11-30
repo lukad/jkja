@@ -6,7 +6,6 @@
 
 // a little naughty, since these are in the renderer, but I need access to them for savegames, so...
 //
-#include "../renderer/tr_stb.h"
 
 #define JPEG_IMAGE_QUALITY 95
 

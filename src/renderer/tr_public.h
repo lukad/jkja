@@ -119,6 +119,17 @@ typedef struct {
 	qboolean (*inPVS)( vec3_t p1, vec3_t p2 );
 	void	(*InitRendererTerrain)( const char *info );
 
+	// The weather the game asks about, through its imports WE_*. A renderer without
+	// weather answers as if there were none.
+	bool	(*GetWindVector)( vec3_t windVector, vec3_t atpoint );
+	bool	(*GetWindGusting)( vec3_t atpoint );
+	bool	(*IsOutside)( vec3_t pos );
+	float	(*IsOutsideCausingPain)( vec3_t pos );
+	float	(*GetChanceOfSaberFizz)( void );
+	bool	(*IsShaking)( vec3_t pos );
+	void	(*AddWeatherZone)( vec3_t mins, vec3_t maxs );
+	bool	(*SetTempGlobalFogColor)( vec3_t color );
+
 } refexport_t;
 
 // The cinematics a renderer can show at once, the range of the client argument of

@@ -1499,6 +1499,10 @@ refexport_t *GetRefAPI ( int apiVersion ) {
 		return NULL;
 	}
 
+	// The weather starts out empty, with the wind blowing along x; the engine saw to
+	// that at its start in the release (docs/decisions/0027-renderer-boundary.md).
+	R_InitWorldEffects();
+
 	// the RE_ functions are Renderer Entry points
 
 	re.Shutdown = RE_Shutdown;
@@ -1568,6 +1572,15 @@ refexport_t *GetRefAPI ( int apiVersion ) {
 	re.SetDistanceCull = RE_SetDistanceCull;
 	re.inPVS = R_inPVS;
 	re.InitRendererTerrain = RE_InitRendererTerrain;
+
+	re.GetWindVector = R_GetWindVector;
+	re.GetWindGusting = R_GetWindGusting;
+	re.IsOutside = R_IsOutside;
+	re.IsOutsideCausingPain = R_IsOutsideCausingPain;
+	re.GetChanceOfSaberFizz = R_GetChanceOfSaberFizz;
+	re.IsShaking = R_IsShaking;
+	re.AddWeatherZone = R_AddWeatherZone;
+	re.SetTempGlobalFogColor = R_SetTempGlobalFogColor;
 
 	return &re;
 }
