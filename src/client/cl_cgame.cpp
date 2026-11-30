@@ -34,8 +34,6 @@ extern sfxHandle_t AS_GetBModelSound( const char *name, int stage );
 extern void	AS_AddPrecacheEntry( const char *name );
 extern menuDef_t *Menus_FindByName(const char *p);
 
-extern qboolean R_inPVS( vec3_t p1, vec3_t p2 );
-
 void UI_SetActiveMenu( const char* menuname,const char *menuID );
 
 /*
@@ -393,15 +391,8 @@ void CL_ShutdownCGame( void ) {
 
 //RMG
 CCMLandScape *CM_RegisterTerrain(const char *config, bool server);
-void RE_InitRendererTerrain( const char *info );
 //RMG
 
-extern float tr_distortionAlpha; //tr_shadows.cpp
-extern float tr_distortionStretch; //tr_shadows.cpp
-extern qboolean tr_distortionPrePost; //tr_shadows.cpp
-extern qboolean tr_distortionNegate; //tr_shadows.cpp
-
-float g_oldRangedFog = 0.0f;
 /*
 ====================
 The functions the cgame module calls
@@ -567,10 +558,7 @@ static unsigned int CGI_AnyLanguage_ReadCharFromString( const char *psText, int 
 }
 
 static void CGI_R_SetRefractProp( float alpha, float stretch, qboolean prepost, qboolean negate ) {
-	tr_distortionAlpha = alpha;
-	tr_distortionStretch = stretch;
-	tr_distortionPrePost = prepost;
-	tr_distortionNegate = negate;
+	re.SetRefractionProperties( alpha, stretch, prepost, negate );
 }
 
 static void CGI_R_ClearScene( void ) {
@@ -582,7 +570,7 @@ static void CGI_R_AddRefEntityToScene( const refEntity_t *ent ) {
 }
 
 static qboolean CGI_R_inPVS( vec3_t p1, vec3_t p2 ) {
-	return R_inPVS( p1, p2 );
+	return re.inPVS( p1, p2 );
 }
 
 static void CGI_R_GetLighting( const vec3_t origin, vec3_t ambientLight, vec3_t directedLight, vec3_t ligthDir ) {
@@ -626,15 +614,7 @@ static void CGI_R_DrawRotatePic2( float x, float y, float w, float h, float s1, 
 }
 
 static void CGI_R_SetRangeFog( float range ) {
-	if (tr.rangedFog <= 0.0f)
-	{
-		g_oldRangedFog = tr.rangedFog;
-	}
-	tr.rangedFog = range;
-	if (tr.rangedFog == 0.0f && g_oldRangedFog)
-	{ //restore to previous state if applicable
-		tr.rangedFog = g_oldRangedFog;
-	}
+	re.SetRangedFog( range );
 }
 
 static void CGI_R_LAGoggles( void ) {
@@ -886,7 +866,7 @@ qboolean CL_BindCGame( void ) {
 
 	import.RMG_Init = CGI_RMG_Init;
 	import.CM_RegisterTerrain = CGI_CM_RegisterTerrain;
-	import.RE_InitRendererTerrain = RE_InitRendererTerrain;
+	import.RE_InitRendererTerrain = re.InitRendererTerrain;
 
 	import.CM_LoadMap = CL_CM_LoadMap;
 	import.CM_NumInlineModels = CM_NumInlineModels;
@@ -1226,7 +1206,7 @@ CL_FirstSnapshot
 */
 void CL_FirstSnapshot( void ) {
 
-	RE_RegisterMedia_LevelLoadEnd();
+	re.RegisterMedia_LevelLoadEnd();
 
 	cls.state = CA_ACTIVE;
 

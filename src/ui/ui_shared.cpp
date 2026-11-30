@@ -4494,7 +4494,7 @@ qboolean ItemParse_cvarFloat( itemDef_t *item)
 	{
 		if (!Q_stricmp(item->cvar,"r_ext_texture_filter_anisotropic"))
 		{//hehe, hook up the correct max value here.
-			editPtr->maxVal=glConfig.maxTextureFilterAnisotropy;
+			editPtr->maxVal=cls.glconfig.maxTextureFilterAnisotropy;
 		}
 		return qtrue;
 	}
@@ -7343,13 +7343,13 @@ void Item_Model_Paint(itemDef_t *item)
 	ent.renderfx = RF_NOSHADOW ;
 	ui.R_AddLightToScene(refdef.vieworg, 500, 1, 1, 1);	//fixme: specify in menu file!
 
-	float oldCull = tr.distanceCull;
-	tr.distanceCull = 12000;
+	float oldCull = re.GetDistanceCull();
+	re.SetDistanceCull( 12000 );
 
 	DC->addRefEntityToScene( &ent );
 	DC->renderScene( &refdef );
 
-	tr.distanceCull = oldCull;
+	re.SetDistanceCull( oldCull );
 }
 
 /*

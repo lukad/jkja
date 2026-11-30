@@ -957,7 +957,6 @@ typedef struct srfTerrain_s
 ** but may read fields that aren't dynamically modified
 ** by the frontend.
 */
-#define NUM_SCRATCH_IMAGES 16
 
 #define SCREEN_IMAGE_MAX_WIDTH	512
 #define SCREEN_IMAGE_MAX_HEIGHT	256

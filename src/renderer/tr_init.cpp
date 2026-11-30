@@ -1439,6 +1439,49 @@ void RE_SetLightStyle(int style, int color)
 
 
 /*
+=============
+The settings the client and the menus wrote into the renderer directly in the release,
+and the queries they made of it (docs/decisions/0027-renderer-boundary.md). The bodies
+are the client's, moved.
+=============
+*/
+extern float tr_distortionAlpha; //tr_shadows.cpp
+extern float tr_distortionStretch; //tr_shadows.cpp
+extern qboolean tr_distortionPrePost; //tr_shadows.cpp
+extern qboolean tr_distortionNegate; //tr_shadows.cpp
+extern qboolean R_inPVS( vec3_t p1, vec3_t p2 );
+extern void RE_InitRendererTerrain( const char *info );
+
+static float g_oldRangedFog = 0.0f;
+
+static void RE_SetRangedFog( float range ) {
+	if (tr.rangedFog <= 0.0f)
+	{
+		g_oldRangedFog = tr.rangedFog;
+	}
+	tr.rangedFog = range;
+	if (tr.rangedFog == 0.0f && g_oldRangedFog)
+	{ //restore to previous state if applicable
+		tr.rangedFog = g_oldRangedFog;
+	}
+}
+
+static void RE_SetRefractionProperties( float alpha, float stretch, qboolean prepost, qboolean negate ) {
+	tr_distortionAlpha = alpha;
+	tr_distortionStretch = stretch;
+	tr_distortionPrePost = prepost;
+	tr_distortionNegate = negate;
+}
+
+static float RE_GetDistanceCull( void ) {
+	return tr.distanceCull;
+}
+
+static void RE_SetDistanceCull( float distance ) {
+	tr.distanceCull = distance;
+}
+
+/*
 @@@@@@@@@@@@@@@@@@@@@
 GetRefAPI
 
@@ -1518,6 +1561,13 @@ refexport_t *GetRefAPI ( int apiVersion ) {
 	re.Language_IsAsian = Language_IsAsian;
 	re.Language_UsesSpaces = Language_UsesSpaces;
 	re.AnyLanguage_ReadCharFromString = AnyLanguage_ReadCharFromString;
+
+	re.SetRangedFog = RE_SetRangedFog;
+	re.SetRefractionProperties = RE_SetRefractionProperties;
+	re.GetDistanceCull = RE_GetDistanceCull;
+	re.SetDistanceCull = RE_SetDistanceCull;
+	re.inPVS = R_inPVS;
+	re.InitRendererTerrain = RE_InitRendererTerrain;
 
 	return &re;
 }

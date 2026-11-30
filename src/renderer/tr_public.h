@@ -4,7 +4,7 @@
 #include "tr_types.h"
 
 
-#define	REF_API_VERSION		9
+#define	REF_API_VERSION		10
 
 //
 // these are the functions exported by the refresh module
@@ -110,7 +110,20 @@ typedef struct {
 	qboolean (*Language_UsesSpaces) (void);
 	unsigned int (*AnyLanguage_ReadCharFromString)( const char *psText, int * piAdvanceCount, qboolean *pbIsTrailingPunctuation /* = NULL */);
 
+	// What the client and the menus set and ask the renderer directly in the release
+	// (docs/decisions/0027-renderer-boundary.md).
+	void	(*SetRangedFog)( float range );
+	void	(*SetRefractionProperties)( float alpha, float stretch, qboolean prepost, qboolean negate );
+	float	(*GetDistanceCull)( void );
+	void	(*SetDistanceCull)( float distance );
+	qboolean (*inPVS)( vec3_t p1, vec3_t p2 );
+	void	(*InitRendererTerrain)( const char *info );
+
 } refexport_t;
+
+// The cinematics a renderer can show at once, the range of the client argument of
+// DrawStretchRaw and UploadCinematic.
+#define NUM_SCRATCH_IMAGES 16
 
 
 // this is the only function actually exported at the linker level
