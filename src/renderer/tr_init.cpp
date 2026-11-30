@@ -1451,6 +1451,9 @@ extern qboolean tr_distortionPrePost; //tr_shadows.cpp
 extern qboolean tr_distortionNegate; //tr_shadows.cpp
 extern qboolean R_inPVS( vec3_t p1, vec3_t p2 );
 extern void RE_InitRendererTerrain( const char *info );
+extern void R_CreateAutomapImage( const char *name, const byte *pic, int width, int height,
+								  qboolean mipmap, qboolean allowPicmip, qboolean allowTC, int glWrapClampMode );
+extern void RE_GetModelBounds( refEntity_t *refEnt, vec3_t bounds1, vec3_t bounds2 );
 
 static float g_oldRangedFog = 0.0f;
 
@@ -1574,6 +1577,8 @@ refexport_t *GetRefAPI ( int apiVersion ) {
 	re.SetDistanceCull = RE_SetDistanceCull;
 	re.inPVS = R_inPVS;
 	re.InitRendererTerrain = RE_InitRendererTerrain;
+	re.CreateAutomapImage = R_CreateAutomapImage;
+	re.GetModelBounds = RE_GetModelBounds;
 
 	re.GetWindVector = R_GetWindVector;
 	re.GetWindGusting = R_GetWindGusting;

@@ -10,8 +10,6 @@
 
 #pragma optimize("", off)
 
-void RE_GetModelBounds	(refEntity_t *refEnt, vec3_t bounds1, vec3_t bounds2);
-
 static CRMLandScape		*rm_landscape;
 static CCMLandScape		*origin_land;
 
@@ -353,7 +351,7 @@ void CRMLandScape::Sprinkle(CCMPatch *patch, CCGHeightDetails *hd, int level)
 
 			refEnt.hModel = re.RegisterModel(rm->GetModelName());
 			refEnt.frame = 0;
-			RE_GetModelBounds(&refEnt, bounds[0], bounds[1]);
+			re.GetModelBounds(&refEnt, bounds[0], bounds[1]);
 
 			// Calculate the scale using some magic to help ensure that the
 			// scales are never too different from eachother.  Otherwise you

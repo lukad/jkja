@@ -4,7 +4,7 @@
 #include "tr_types.h"
 
 
-#define	REF_API_VERSION		10
+#define	REF_API_VERSION		11
 
 //
 // these are the functions exported by the refresh module
@@ -123,6 +123,12 @@ typedef struct {
 	void	(*SetDistanceCull)( float distance );
 	qboolean (*inPVS)( vec3_t p1, vec3_t p2 );
 	void	(*InitRendererTerrain)( const char *info );
+
+	// What the terrain collision and the random missions ask of the renderer directly in
+	// the release: the automap image, and the bounds of a model at a frame.
+	void	(*CreateAutomapImage)( const char *name, const byte *pic, int width, int height,
+								   qboolean mipmap, qboolean allowPicmip, qboolean allowTC, int glWrapClampMode );
+	void	(*GetModelBounds)( refEntity_t *refEnt, vec3_t bounds1, vec3_t bounds2 );
 
 	// The weather the game asks about, through its imports WE_*. A renderer without
 	// weather answers as if there were none.
