@@ -33,6 +33,7 @@ Architectural decisions for this project, recorded as
 | [0024](0024-macos-application-bundle.md) | The macOS build is an application bundle, "Jedi Academy.app", for macOS 11 and later, signed ad hoc | accepted |
 | [0025](0025-game-data-asked-for-once.md) | Game data location is run-time configuration; without it, the engine asks once and remembers | accepted |
 | [0026](0026-project-icon.md) | The project has an icon of its own, drawn as an SVG and turned into each platform's form by the build | accepted |
+| [0027](0027-renderer-boundary.md) | The renderer is a statically linked library behind `refexport_t`, chosen at start-up; Ghoul2's model data, skeleton and skins belong to the engine | accepted |
 
 ## How to add a decision
 
