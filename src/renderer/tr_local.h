@@ -1316,6 +1316,9 @@ void*		RE_RegisterModels_Malloc(int iSize, void *pvDiskBufferIfJustLoaded, const
 void		RE_RegisterModels_StoreGhoul2ShaderSurface(const char *psModelFileName, int iSurface);
 int			RE_RegisterModels_GetGhoul2ShaderSurfaces(const char *psModelFileName, const int **ppiSurfaces);
 void		RE_RegisterModels_Info_f(void);
+qboolean	RE_RegisterModels_GetDiskFile(const char *psModelFileName, void **ppvBuffer, qboolean *pqbAlreadyCached);
+void		RE_RegisterModels_Init(void);
+void		RE_RegisterModels_DeleteAll(void);
 //void		RE_RegisterImages_LevelLoadBegin(const char *psMapName);
 qboolean	RE_RegisterImages_LevelLoadEnd(void);
 void		RE_RegisterImages_Info_f(void);

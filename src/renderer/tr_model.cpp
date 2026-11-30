@@ -307,7 +307,7 @@ void RE_RegisterModels_Info_f( void )
 }
 
 
-static void RE_RegisterModels_DeleteAll(void)
+void RE_RegisterModels_DeleteAll(void)
 {
 	for (CachedModels_t::iterator itModel = CachedModels->begin(); itModel != CachedModels->end(); )
 	{
@@ -322,6 +322,12 @@ static void RE_RegisterModels_DeleteAll(void)
 
 	extern void RE_AnimationCFGs_DeleteAll(void);
 	RE_AnimationCFGs_DeleteAll();
+}
+
+void RE_RegisterModels_Init(void)
+{
+	static CachedModels_t singleton;	// sorry vv, your dynamic allocation was a (false) memory leak
+	CachedModels = &singleton;
 }
 
 
@@ -925,8 +931,7 @@ R_ModelInit
 */
 void R_ModelInit( void ) 
 {
-	static CachedModels_t singleton;	// sorry vv, your dynamic allocation was a (false) memory leak
-	CachedModels = &singleton;
+	RE_RegisterModels_Init();
 
 	model_t		*mod;
 
