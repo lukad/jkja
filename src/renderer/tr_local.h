@@ -7,6 +7,7 @@
 #include "../qcommon/image_files.h"
 #include "tr_public.h"
 #include "../qcommon/mdx_format.h"
+#include "../qcommon/models.h"
 #include "qgl.h"
 
 #define GL_INDEX_TYPE		GL_UNSIGNED_INT
@@ -796,41 +797,6 @@ typedef struct {
 
 //======================================================================
 
-typedef enum {
-	MOD_BAD,
-	MOD_BRUSH,
-	MOD_MESH,
-/*
-Ghoul2 Insert Start
-*/
-   	MOD_MDXM,
-	MOD_MDXA
-/*
-Ghoul2 Insert End
-*/
-
-} modtype_t;
-
-typedef struct model_s {
-	char		name[MAX_QPATH];
-	modtype_t	type;
-	int			index;				// model = R_GetModelByHandle( model->index )
-	
-	int			dataSize;			// just for listing purposes
-/*
-Ghoul2 Insert Start
-*/
-	mdxmHeader_t *mdxm;				// only if type == MOD_GL2M which is a GHOUL II Mesh file NOT a GHOUL II animation file
-	mdxaHeader_t *mdxa;				// only if type == MOD_GL2A which is a GHOUL II Animation file
-/*
-Ghoul2 Insert End
-*/
-	unsigned char	numLods;
-} model_t;
-
-
-#define	MAX_MOD_KNOWN	1024
-
 // What the renderer draws of a model, kept by the renderer under the model's handle; the
 // model table itself leaves the renderer (docs/decisions/0027-renderer-boundary.md).
 typedef struct {
@@ -842,7 +808,6 @@ typedef struct {
 
 void		R_ModelInit (void);
 void		R_ModelTableClear (void);
-model_t		*R_GetModelByHandle( qhandle_t hModel );
 void		R_LerpTag( orientation_t *tag, qhandle_t handle, int startFrame, int endFrame, 
 					 float frac, const char *tagName );
 void		R_ModelBounds( qhandle_t handle, vec3_t mins, vec3_t maxs );
@@ -1338,7 +1303,6 @@ void	RE_TempRawImage_CleanUp();
 void		RE_BeginRegistration( glconfig_t *glconfig );
 void		RE_LoadWorldMap( const char *mapname );
 void		RE_SetWorldVisData( const byte *vis );
-qhandle_t	RE_RegisterModel( const char *name );
 qhandle_t	RE_RegisterSkin( const char *name );
 int			RE_GetAnimationCFG(const char *psCFGFilename, char *psDest, int iDestSize);
 void		RE_Shutdown( qboolean destroyWindow );
