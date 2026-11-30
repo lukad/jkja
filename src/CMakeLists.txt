@@ -67,6 +67,7 @@ add_executable(jasp
   qcommon/cvar.cpp
   qcommon/files_common.cpp
   qcommon/files_pc.cpp
+  qcommon/image_files.cpp
   qcommon/md4.cpp
   qcommon/media_levels.cpp
   qcommon/msg.cpp

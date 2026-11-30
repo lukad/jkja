@@ -4,14 +4,12 @@
 #include "../qcommon/cm_local.h"
 #include "../renderer/tr_types.h"
 #include "RM_Headers.h"
+#include "../qcommon/image_files.h"
 
 //#include "../qcommon/q_imath.h"
 
 #pragma optimize("", off)
 
-void R_LoadDataImage	( const char *name, byte **pic, int *width, int *height);
-void R_InvertImage		( byte *data, int width, int height, int depth);
-void R_Resample			( byte *source, int swidth, int sheight, byte *dest, int dwidth, int dheight, int components);
 void RE_GetModelBounds	(refEntity_t *refEnt, vec3_t bounds1, vec3_t bounds2);
 
 static CRMLandScape		*rm_landscape;

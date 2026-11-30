@@ -4,6 +4,7 @@
 
 #include "../game/q_shared.h"
 #include "../qcommon/qfiles.h"
+#include "../qcommon/image_files.h"
 #include "tr_public.h"
 #include "mdx_format.h"
 #include "qgl.h"
@@ -1881,7 +1882,6 @@ qboolean	RE_InitDissolve(qboolean bForceCircularExtroWipe);
 
 
 int generateHashValue( const char *fname );
-int R_LoadImage( const char *name, byte **pic, int *width, int *height, GLenum *format );
 void		RE_InsertModelIntoHash(const char *name, model_t *mod);
 qboolean R_FogParmsMatch( int fog1, int fog2 );
 

@@ -7,9 +7,7 @@
 #include "cm_randomterrain.h"
 
 
-void R_LoadDataImage	( const char *name, byte **pic, int *width, int *height);
-void R_InvertImage		( byte *data, int width, int height, int depth);
-void R_Resample			( byte *source, int swidth, int sheight, byte *dest, int dwidth, int dheight, int components);
+#include "image_files.h"
 
 //#define _SMOOTH_TERXEL_BRUSH
 
