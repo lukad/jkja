@@ -338,14 +338,14 @@ void R_AddBrushModelSurfaces ( trRefEntity_t *ent ) {
 
 	pModel = R_GetModelByHandle( ent->e.hModel );
 
-	bmodel = pModel->bmodel;
+	bmodel = R_ModelData(pModel)->bmodel;
 
 	clip = R_CullLocalBox( bmodel->bounds );
 	if ( clip == CULL_OUT ) {
 		return;
 	}
 	
-	if(pModel->bspInstance)
+	if(R_ModelData(pModel)->bspInstance)
 	{
 		R_SetupEntityLighting(&tr.refdef, ent);
 	}
@@ -393,7 +393,7 @@ void RE_GetBModelVerts( int bmodelIndex, vec3_t *verts, vec3_t normal )
 	float				dot1, dot2;
 
 	pModel = R_GetModelByHandle( bmodelIndex );
-	bmodel = pModel->bmodel;
+	bmodel = R_ModelData(pModel)->bmodel;
 
 	// Loop through all surfaces on the brush and find the best two candidates
 	for ( i = 0 ; i < bmodel->numSurfaces; i++ ) 

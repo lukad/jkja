@@ -817,8 +817,6 @@ typedef struct model_s {
 	int			index;				// model = tr.models[model->mod_index]
 	
 	int			dataSize;			// just for listing purposes
-	bmodel_t	*bmodel;			// only if type == MOD_BRUSH
-	md3Header_t	*md3[MD3_MAX_LODS];	// only if type == MOD_MESH
 /*
 Ghoul2 Insert Start
 */
@@ -828,11 +826,18 @@ Ghoul2 Insert Start
 Ghoul2 Insert End
 */
 	unsigned char	numLods;
-	bool			bspInstance;			// model is a bsp instance
 } model_t;
 
 
 #define	MAX_MOD_KNOWN	1024
+
+// What the renderer draws of a model, kept by the renderer under the model's handle; the
+// model table itself leaves the renderer (docs/decisions/0027-renderer-boundary.md).
+typedef struct {
+	bmodel_t	*bmodel;			// only if type == MOD_BRUSH
+	md3Header_t	*md3[MD3_MAX_LODS];	// only if type == MOD_MESH
+	bool		bspInstance;		// model is a bsp instance
+} trModel_t;
 
 void		R_ModelInit (void);
 void		R_ModelHashClear (void);
@@ -1049,6 +1054,7 @@ typedef struct {
 	//
 	model_t					*models[MAX_MOD_KNOWN];
 	int						numModels;
+	trModel_t				modelData[MAX_MOD_KNOWN];	// under the same handles as models
 
 	world_t					bspModels[MAX_SUB_BSP];
 	int						numBSPModels;
@@ -1087,6 +1093,11 @@ void	 R_Images_DeleteImage(image_t *pImage);
 
 extern backEndState_t	backEnd;
 extern trGlobals_t	tr;
+
+// The renderer's data of a model
+inline trModel_t *R_ModelData( const model_t *mod ) {
+	return &tr.modelData[mod->index];
+}
 extern glconfig_t	glConfig;		// outside of TR since it shouldn't be cleared during ref re-init
 extern glstate_t	glState;		// outside of TR since it shouldn't be cleared during ref re-init
 

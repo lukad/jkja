@@ -759,11 +759,11 @@ static	void R_LoadSubmodels( lump_t *l, world_t &worldData, int index  ) {
 		assert( model != NULL );			// this should never happen
 
 		model->type = MOD_BRUSH;
-		model->bmodel = out;
+		R_ModelData(model)->bmodel = out;
 		if (index)
 		{
 			Com_sprintf( model->name, sizeof( model->name ), "*%d-%d", index, i );
-			model->bspInstance = true;
+			R_ModelData(model)->bspInstance = true;
 		}
 		else
 		{

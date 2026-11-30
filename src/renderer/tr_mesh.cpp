@@ -154,7 +154,7 @@ void RE_GetModelBounds(refEntity_t *refEnt, vec3_t bounds1, vec3_t bounds2)
 
 	model = R_GetModelByHandle( refEnt->hModel );
 	assert(model);
-	header = model->md3[0];
+	header = R_ModelData(model)->md3[0];
 	assert(header);
 	frame = ( md3Frame_t * ) ( ( byte * ) header + header->ofsFrames ) + refEnt->frame;
 	assert(frame);
@@ -182,10 +182,10 @@ static int R_ComputeLOD( trRefEntity_t *ent ) {
 
 	// multiple LODs exist, so compute projected bounding sphere
 	// and use that as a criteria for selecting LOD
-//	if ( tr.currentModel->md3[0] ) 
+//	if ( R_ModelData(tr.currentModel)->md3[0] ) 
 	{	//normal md3
 		md3Frame_t *frame;
-		frame = ( md3Frame_t * ) ( ( ( unsigned char * ) tr.currentModel->md3[0] ) + tr.currentModel->md3[0]->ofsFrames );
+		frame = ( md3Frame_t * ) ( ( ( unsigned char * ) R_ModelData(tr.currentModel)->md3[0] ) + R_ModelData(tr.currentModel)->md3[0]->ofsFrames );
 		frame += ent->e.frame;
 		radius = RadiusFromBounds( frame->bounds[0], frame->bounds[1] );
 	}
@@ -298,14 +298,14 @@ void R_AddMD3Surfaces( trRefEntity_t *ent ) {
 	personalModel = (ent->e.renderfx & RF_THIRD_PERSON) && !tr.viewParms.isPortal;
 
 	if ( ent->e.renderfx & RF_CAP_FRAMES) {
-		if (ent->e.frame > tr.currentModel->md3[0]->numFrames-1)
-			ent->e.frame = tr.currentModel->md3[0]->numFrames-1;
-		if (ent->e.oldframe > tr.currentModel->md3[0]->numFrames-1)
-			ent->e.oldframe = tr.currentModel->md3[0]->numFrames-1;
+		if (ent->e.frame > R_ModelData(tr.currentModel)->md3[0]->numFrames-1)
+			ent->e.frame = R_ModelData(tr.currentModel)->md3[0]->numFrames-1;
+		if (ent->e.oldframe > R_ModelData(tr.currentModel)->md3[0]->numFrames-1)
+			ent->e.oldframe = R_ModelData(tr.currentModel)->md3[0]->numFrames-1;
 	}
 	else if ( ent->e.renderfx & RF_WRAP_FRAMES ) {
-		ent->e.frame %= tr.currentModel->md3[0]->numFrames;
-		ent->e.oldframe %= tr.currentModel->md3[0]->numFrames;
+		ent->e.frame %= R_ModelData(tr.currentModel)->md3[0]->numFrames;
+		ent->e.oldframe %= R_ModelData(tr.currentModel)->md3[0]->numFrames;
 	}
 
 	//
@@ -314,9 +314,9 @@ void R_AddMD3Surfaces( trRefEntity_t *ent ) {
 	// when the surfaces are rendered, they don't need to be
 	// range checked again.
 	//
-	if ( (ent->e.frame >= tr.currentModel->md3[0]->numFrames) 
+	if ( (ent->e.frame >= R_ModelData(tr.currentModel)->md3[0]->numFrames) 
 		|| (ent->e.frame < 0)
-		|| (ent->e.oldframe >= tr.currentModel->md3[0]->numFrames)
+		|| (ent->e.oldframe >= R_ModelData(tr.currentModel)->md3[0]->numFrames)
 		|| (ent->e.oldframe < 0) ) 
 	{
 			VID_Printf (PRINT_ALL, "R_AddMD3Surfaces: no such frame %d to %d for '%s'\n",
@@ -331,7 +331,7 @@ void R_AddMD3Surfaces( trRefEntity_t *ent ) {
 	//
 	lod = R_ComputeLOD( ent );
 
-	header = tr.currentModel->md3[lod];
+	header = R_ModelData(tr.currentModel)->md3[lod];
 
 	//
 	// cull the entire model if merged bounding box of both frames

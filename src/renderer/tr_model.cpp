@@ -668,7 +668,7 @@ Ghoul2 Insert End
 		// loaded, in case the user changes r_lodbias on the fly
 		for ( lod-- ; lod >= 0 ; lod-- ) {
 			mod->numLods++;
-			mod->md3[lod] = mod->md3[lod+1];
+			R_ModelData(mod)->md3[lod] = R_ModelData(mod)->md3[lod+1];
 		}
 /*
 Ghoul2 Insert Start
@@ -750,7 +750,7 @@ static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, const char *mod_
 	mod->dataSize += size;
 
 	qboolean bAlreadyFound = qfalse;
-	mod->md3[lod] = (md3Header_t *) RE_RegisterModels_Malloc(size, buffer, mod_name, &bAlreadyFound, TAG_MODEL_MD3);
+	R_ModelData(mod)->md3[lod] = (md3Header_t *) RE_RegisterModels_Malloc(size, buffer, mod_name, &bAlreadyFound, TAG_MODEL_MD3);
 
 	assert(bAlreadyCached == bAlreadyFound);
 
@@ -763,20 +763,20 @@ static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, const char *mod_
 		// Aaaargh. Kill me now...
 		//
 		bAlreadyCached = qtrue;
-		assert( mod->md3[lod] == buffer );
+		assert( R_ModelData(mod)->md3[lod] == buffer );
 
-		LL(mod->md3[lod]->ident);
-		LL(mod->md3[lod]->version);
-		LL(mod->md3[lod]->numFrames);
-		LL(mod->md3[lod]->numTags);
-		LL(mod->md3[lod]->numSurfaces);
-		LL(mod->md3[lod]->ofsFrames);
-		LL(mod->md3[lod]->ofsTags);
-		LL(mod->md3[lod]->ofsSurfaces);
-		LL(mod->md3[lod]->ofsEnd);
+		LL(R_ModelData(mod)->md3[lod]->ident);
+		LL(R_ModelData(mod)->md3[lod]->version);
+		LL(R_ModelData(mod)->md3[lod]->numFrames);
+		LL(R_ModelData(mod)->md3[lod]->numTags);
+		LL(R_ModelData(mod)->md3[lod]->numSurfaces);
+		LL(R_ModelData(mod)->md3[lod]->ofsFrames);
+		LL(R_ModelData(mod)->md3[lod]->ofsTags);
+		LL(R_ModelData(mod)->md3[lod]->ofsSurfaces);
+		LL(R_ModelData(mod)->md3[lod]->ofsEnd);
 	}
 
-	if ( mod->md3[lod]->numFrames < 1 ) {
+	if ( R_ModelData(mod)->md3[lod]->numFrames < 1 ) {
 		VID_Printf( PRINT_WARNING, "R_LoadMD3: %s has no frames\n", mod_name );
 		return qfalse;
 	}
@@ -788,8 +788,8 @@ static qboolean R_LoadMD3 (model_t *mod, int lod, void *buffer, const char *mod_
 
 
 	// swap all the surfaces
-	surf = (md3Surface_t *) ( (byte *)mod->md3[lod] + mod->md3[lod]->ofsSurfaces );
-	for ( i = 0 ; i < mod->md3[lod]->numSurfaces ; i++) {
+	surf = (md3Surface_t *) ( (byte *)R_ModelData(mod)->md3[lod] + R_ModelData(mod)->md3[lod]->ofsSurfaces );
+	for ( i = 0 ; i < R_ModelData(mod)->md3[lod]->numSurfaces ; i++) {
         LL(surf->flags);
         LL(surf->numFrames);
         LL(surf->numShaders);
@@ -956,7 +956,7 @@ void R_Modellist_f( void ) {
 
 				lods = 1;
 				for ( j = 1 ; j < MD3_MAX_LODS ; j++ ) {
-					if ( mod->md3[j] && mod->md3[j] != mod->md3[j-1] ) {
+					if ( R_ModelData(mod)->md3[j] && R_ModelData(mod)->md3[j] != R_ModelData(mod)->md3[j-1] ) {
 						lods++;
 					}
 				}				
@@ -1013,10 +1013,10 @@ void	R_LerpTag( orientation_t *tag, qhandle_t handle, int startFrame, int endFra
 	model_t		*model;
 
 	model = R_GetModelByHandle( handle );
-	if ( model->md3[0] ) 
+	if ( R_ModelData(model)->md3[0] ) 
 	{
-		start = R_GetTag( model->md3[0], startFrame, tagName );
-		finish = R_GetTag( model->md3[0], endFrame, tagName );
+		start = R_GetTag( R_ModelData(model)->md3[0], startFrame, tagName );
+		finish = R_GetTag( R_ModelData(model)->md3[0], endFrame, tagName );
 	}
 	else
 	{
@@ -1056,16 +1056,16 @@ void R_ModelBounds( qhandle_t handle, vec3_t mins, vec3_t maxs ) {
 
 	model = R_GetModelByHandle( handle );
 
-	if ( model->bmodel ) {
-		VectorCopy( model->bmodel->bounds[0], mins );
-		VectorCopy( model->bmodel->bounds[1], maxs );
+	if ( R_ModelData(model)->bmodel ) {
+		VectorCopy( R_ModelData(model)->bmodel->bounds[0], mins );
+		VectorCopy( R_ModelData(model)->bmodel->bounds[1], maxs );
 		return;
 	}
 
-	if ( model->md3[0] ) {
+	if ( R_ModelData(model)->md3[0] ) {
 		md3Header_t	*header;
 		md3Frame_t	*frame;
-		header = model->md3[0];
+		header = R_ModelData(model)->md3[0];
 
 		frame = (md3Frame_t *)( (byte *)header + header->ofsFrames );
 
