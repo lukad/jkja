@@ -155,27 +155,6 @@ Ghoul2 Insert Start
 */
 
 cvar_t	*r_noGhoul2;
-cvar_t	*r_Ghoul2AnimSmooth;
-cvar_t	*r_Ghoul2UnSqash;
-cvar_t	*r_Ghoul2TimeBase=0;
-cvar_t	*r_Ghoul2NoLerp;
-cvar_t	*r_Ghoul2NoBlend;
-cvar_t	*r_Ghoul2BlendMultiplier=0;
-cvar_t	*r_Ghoul2UnSqashAfterSmooth;
-
-cvar_t	*broadsword=0;
-cvar_t	*broadsword_kickbones=0;
-cvar_t	*broadsword_kickorigin=0;
-cvar_t	*broadsword_playflop=0;
-cvar_t	*broadsword_dontstopanim=0;
-cvar_t	*broadsword_waitforshot=0;
-cvar_t	*broadsword_smallbbox=0;
-cvar_t	*broadsword_extra1=0;
-cvar_t	*broadsword_extra2=0;
-
-cvar_t	*broadsword_effcorr=0;
-cvar_t	*broadsword_ragtobase=0;
-cvar_t	*broadsword_dircap=0;
 
 /*
 Ghoul2 Insert End
@@ -1180,26 +1159,6 @@ void R_Register( void )
 Ghoul2 Insert Start
 */
 	r_noGhoul2 = Cvar_Get( "r_noghoul2", "0", CVAR_CHEAT);
-	r_Ghoul2AnimSmooth = Cvar_Get( "r_ghoul2animsmooth", "0.25", 0);
-	r_Ghoul2UnSqash = Cvar_Get( "r_ghoul2unsquash", "1", 0);
-	r_Ghoul2TimeBase = Cvar_Get( "r_ghoul2timebase", "2", 0);
-	r_Ghoul2NoLerp = Cvar_Get( "r_ghoul2nolerp", "0", 0);
-	r_Ghoul2NoBlend = Cvar_Get( "r_ghoul2noblend", "0", 0);
-	r_Ghoul2BlendMultiplier = Cvar_Get( "r_ghoul2blendmultiplier", "1", 0);
-	r_Ghoul2UnSqashAfterSmooth = Cvar_Get( "r_ghoul2unsquashaftersmooth", "1", 0);
-
-	broadsword = Cvar_Get( "broadsword", "1", 0);
-	broadsword_kickbones = Cvar_Get( "broadsword_kickbones", "1", 0);
-	broadsword_kickorigin = Cvar_Get( "broadsword_kickorigin", "1", 0);
-	broadsword_dontstopanim = Cvar_Get( "broadsword_dontstopanim", "0", 0);
-	broadsword_waitforshot = Cvar_Get( "broadsword_waitforshot", "0", 0);
-	broadsword_playflop = Cvar_Get( "broadsword_playflop", "1", 0);
-	broadsword_smallbbox = Cvar_Get( "broadsword_smallbbox", "0", 0);
-	broadsword_extra1 = Cvar_Get( "broadsword_extra1", "0", 0);
-	broadsword_extra2 = Cvar_Get( "broadsword_extra2", "0", 0);
-	broadsword_effcorr = Cvar_Get( "broadsword_effcorr", "1", 0);
-	broadsword_ragtobase = Cvar_Get( "broadsword_ragtobase", "2", 0);
-	broadsword_dircap = Cvar_Get( "broadsword_dircap", "64", 0);
 
 /*
 Ghoul2 Insert End

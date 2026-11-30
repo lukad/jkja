@@ -5,6 +5,7 @@
 #include "sstring.h"	// to get Gil's string class, because MS's doesn't compile properly in here
 #include "stv_version.h"
 #include "../renderer/tr_public.h"
+#include "../ghoul2/G2.h"
 
 extern refexport_t re;	// cl_main.cpp
 
@@ -1051,6 +1052,7 @@ void Com_Init( char *commandLine ) {
 
 		Netchan_Init( Com_Milliseconds() & 0xffff );	// pick a port value that should be nice and random
 //	VM_Init();
+		G2_RegisterCvars();
 		SV_Init();
 		
 		CL_Init();
