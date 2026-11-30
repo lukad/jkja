@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- The icon of the project (docs/decisions/0026-project-icon.md), on Apple's 1024-pixel grid. tools/make-icon makes every platform's icon from it; it uses only what nanosvg draws. -->
+  <defs>
+    <linearGradient id="sky" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1c2d52"/>
+      <stop offset="1" stop-color="#060a14"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="525" cy="499" r="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3d9bff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3d9bff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#sky)"/>
+  <g fill="#ffffff">
+    <circle cx="248" cy="252" r="7" opacity="0.8"/>
+    <circle cx="390" cy="190" r="4" opacity="0.6"/>
+    <circle cx="214" cy="430" r="4" opacity="0.5"/>
+    <circle cx="806" cy="590" r="6" opacity="0.7"/>
+    <circle cx="700" cy="812" r="4" opacity="0.5"/>
+    <circle cx="830" cy="240" r="4" opacity="0.6"/>
+  </g>
+  <circle cx="525" cy="499" r="360" fill="url(#halo)"/>
+  <g stroke-linecap="round" fill="none">
+    <path d="M372 652 L748 276" stroke="#2f8cff" stroke-width="150" stroke-opacity="0.07"/>
+    <path d="M372 652 L748 276" stroke="#2f8cff" stroke-width="124" stroke-opacity="0.09"/>
+    <path d="M372 652 L748 276" stroke="#3a96ff" stroke-width="102" stroke-opacity="0.13"/>
+    <path d="M372 652 L748 276" stroke="#4aa8ff" stroke-width="82" stroke-opacity="0.2"/>
+    <path d="M372 652 L748 276" stroke="#62b6ff" stroke-width="64" stroke-opacity="0.35"/>
+    <path d="M372 652 L748 276" stroke="#8ccbff" stroke-width="48" stroke-opacity="0.65"/>
+    <path d="M372 652 L748 276" stroke="#c4e5ff" stroke-width="36" stroke-opacity="0.9"/>
+    <path d="M372 652 L748 276" stroke="#f2faff" stroke-width="28"/>
+  </g>
+  <g stroke-linecap="butt" fill="none">
+    <path d="M232 792 L372 652" stroke="#2a2f38" stroke-width="56"/>
+    <path d="M232 792 L372 652" stroke="#8a93a3" stroke-width="56" stroke-dasharray="14 22" stroke-dashoffset="-40"/>
+    <path d="M350 674 L380 644" stroke="#c9d0da" stroke-width="68"/>
+    <path d="M232 792 L252 772" stroke="#5b6270" stroke-width="64"/>
+  </g>
+</svg>

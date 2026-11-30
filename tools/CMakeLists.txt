@@ -29,3 +29,22 @@ if(BUILD_TESTING)
       -P "${CMAKE_CURRENT_SOURCE_DIR}/selftest.cmake"
   )
 endif()
+
+# The icon of every platform from the project's SVG (docs/decisions/0026-project-icon.md).
+# The libraries it uses are third-party code and are built without the strict warnings.
+add_library(jasp-icon-libraries STATIC icon_libraries.cpp)
+add_executable(make-icon make_icon.cpp)
+target_link_libraries(make-icon PRIVATE jasp-icon-libraries)
+jasp_strict_warnings(make-icon)
+
+if(BUILD_TESTING)
+  add_test(
+    NAME make-icon-selftest
+    COMMAND "${CMAKE_COMMAND}"
+      "-DMAKE_ICON=$<TARGET_FILE:make-icon>"
+      "-DEMULATOR=${CMAKE_CROSSCOMPILING_EMULATOR}"
+      "-DSVG=${PROJECT_SOURCE_DIR}/packaging/jasp.svg"
+      "-DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/make-icon-selftest"
+      -P "${CMAKE_CURRENT_SOURCE_DIR}/make_icon_selftest.cmake"
+  )
+endif()
