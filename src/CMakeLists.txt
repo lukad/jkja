@@ -79,6 +79,7 @@ add_executable(jasp
   qcommon/unzip.cpp
   qcommon/z_memman_pc.cpp
   renderer/matcomp.c
+  renderer/qgl.cpp
   renderer/tr_WorldEffects.cpp
   renderer/tr_arioche.cpp
   renderer/tr_backend.cpp
@@ -140,7 +141,6 @@ add_executable(jasp
   sys/sys_main.cpp
   sys/sys_module.cpp
   sys/sys_null_sound.cpp
-  sys/sys_qgl.cpp
   sys/sys_sound.cpp
   sys/sys_window.cpp
   ui/ui_atoms.cpp
@@ -163,6 +163,7 @@ jasp_legacy_target(jasp)
 # held to the warnings of new code. They are not errors here, because these files include
 # headers of the legacy code.
 set(jasp_new_sources
+  renderer/qgl.cpp
   renderer/tr_glimp.cpp
   sys/sys_console.cpp
   sys/sys_dialog.cpp
@@ -172,7 +173,6 @@ set(jasp_new_sources
   sys/sys_main.cpp
   sys/sys_module.cpp
   sys/sys_null_sound.cpp
-  sys/sys_qgl.cpp
   sys/sys_sound.cpp
   sys/sys_window.cpp
 )

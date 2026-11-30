@@ -572,11 +572,11 @@ extern  void ( APIENTRY * qglVertexPointer )(GLint size, GLenum type, GLsizei st
 extern  void ( APIENTRY * qglViewport )(GLint x, GLint y, GLsizei width, GLsizei height);
 
 
-// sys_qgl.cpp: points every qgl function at the function of the current OpenGL context.
+// qgl.cpp: points every qgl function at the function of the current OpenGL context.
 // Returns false, having printed their names, if functions are missing.
 bool QGL_Bind( void );
 
-// sys_qgl.cpp: points every qgl function at a function that does nothing, for running
+// qgl.cpp: points every qgl function at a function that does nothing, for running
 // without a window (docs/design.md, section 4.5).
 void QGL_BindNothing( void );
 

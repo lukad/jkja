@@ -8,7 +8,7 @@
 
 #include "../game/q_shared.h"
 #include "../qcommon/qcommon.h"
-#include "../renderer/qgl.h"
+#include "qgl.h"
 
 void(APIENTRY *qglAccum)(GLenum op, GLfloat value);
 void(APIENTRY *qglAlphaFunc)(GLenum func, GLclampf ref);
