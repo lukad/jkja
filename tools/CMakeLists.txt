@@ -30,6 +30,18 @@ if(BUILD_TESTING)
   )
 endif()
 
+# The comparison of the harness's pictures (docs/decisions/0028-screenshot-harness.md).
+add_executable(compare-images compare_images.cpp)
+jasp_strict_warnings(compare-images)
+
+if(BUILD_TESTING)
+  add_test(
+    NAME compare-images-selftest
+    COMMAND ${CMAKE_CROSSCOMPILING_EMULATOR} $<TARGET_FILE:compare-images>
+      --self-test "${CMAKE_CURRENT_BINARY_DIR}/compare-images-selftest"
+  )
+endif()
+
 # The icon of every platform from the project's SVG (docs/decisions/0026-project-icon.md).
 # The libraries it uses are third-party code and are built without the strict warnings.
 add_library(jasp-icon-libraries STATIC icon_libraries.cpp)
